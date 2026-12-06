@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00a86b">
+<meta name="description" content="Free study companion for internationally educated pharmacists preparing for PEBC exams and Ontario licensure.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pharmacist Path">
+<title>Ontario Pharmacist Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study companion: calm, clear, encouraging, exam-serious
+   IDEA a pharmacy dispensing label and blister card: each licensure step is a pill pocket you pop
+   PICTURE the 10-pocket blister card of the Ontario pathway, popped pockets = done, beside the selected step's label
+   COLOUR white ground, emerald #00a86b label band, pale pink #ffd6e0 blocks, black ink; night #04140d
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT laptop: label band header, tab row, blister card left + step label right; phone: title, blister, step detail stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f5ee);--muted:light-dark(#46554e,#a9c3b6);--em:light-dark(#00a86b,#19c486);--emd:light-dark(#007a4e,#7fe0b6);--onem:#ffffff;--pink:light-dark(#ffd6e0,#3b1c27);--pinkink:light-dark(#5a1a2c,#ffd6e0);--panel:light-dark(#f3f8f5,#0a2219);--line:light-dark(#d4e3da,#1d3d2f);--foil:light-dark(#e9eef0,#13261e);--bad:light-dark(#c62839,#ff8a96);--good:light-dark(#00804f,#5be0a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--emd)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--em);color:var(--onem);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}
+.brand{display:flex;gap:14px;align-items:center}
+.rx{font-weight:800;font-size:30px;border:3px solid var(--onem);border-radius:10px;padding:0 10px;line-height:1.3}
+.brand b{display:block;font-size:20px;font-weight:800}
+.brand span{font-size:14px;opacity:.92}
+.lab{background:#fff;color:#0b0f0d;border-radius:8px;padding:8px 14px;font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 12px}
+.lab i{font-style:normal;color:#46554e}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+main{padding-block:28px 60px}
+.view{display:none}.view.on{display:block}
+button,.btn{font:inherit;font-weight:600;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.pri,.btn.pri{background:var(--em);border-color:var(--em);color:var(--onem)}
+button:hover{filter:brightness(1.05)}
+button:disabled{opacity:.45;cursor:default}
+.opt:disabled{opacity:1;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=date],input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+label.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.pinkb{background:var(--pink);color:var(--pinkink);border-radius:14px;padding:18px 20px}
+.pinkb a{color:inherit}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pink);color:var(--pinkink);white-space:nowrap}
+.tag.g{background:color-mix(in srgb,var(--em) 18%,transparent);color:var(--emd)}
+ul.k{padding-left:1.1em;margin:0 0 1em}ul.k li{margin:.3em 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* roadmap */
+.road{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.blister{background:var(--foil);border-radius:22px;padding:22px;border:1px solid var(--line);position:relative}
+.blister .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.pockets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pk{position:relative;aspect-ratio:1/1.25;border-radius:999px;border:0;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;background:radial-gradient(circle at 35% 25%,#ffffffcc 0 12%,transparent 30%),linear-gradient(160deg,color-mix(in srgb,var(--em) 70%,#fff),var(--em));color:#06281a;box-shadow:inset 0 -6px 0 #0000001f,0 4px 0 color-mix(in srgb,var(--ink) 18%,transparent);font-size:12px;line-height:1.15;min-height:0}
+.pk:nth-child(even){background:radial-gradient(circle at 35% 25%,#ffffffcc 0 12%,transparent 30%),linear-gradient(160deg,#fff0f4,#ffc2d1);color:#5a1a2c}
+.pk b{font-size:22px;font-weight:800}
+.pk.done{background:repeating-linear-gradient(135deg,var(--foil) 0 6px,color-mix(in srgb,var(--ink) 8%,var(--foil)) 6px 8px);color:var(--muted);box-shadow:inset 0 3px 8px #0003;outline:2px dashed var(--line)}
+.pk.done b::after{content:" ✓";color:var(--good)}
+.pk.sel{outline:3px solid var(--ink);outline-offset:3px}
+.pk span{overflow-wrap:anywhere}
+.meter{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:16px 0 6px}
+.meter i{display:block;height:100%;background:var(--em);transition:width .4s}
+.label{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg)}
+.label .lh{background:var(--ink);color:var(--bg);padding:10px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.label .lb{padding:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
+.fact{border-top:3px solid var(--em);padding-top:10px}
+.fact b{display:block;font-size:24px;font-weight:800;white-space:nowrap}
+.steplist{counter-reset:s;list-style:none;padding:0;margin:0}
+.steplist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.steplist li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--pink);color:var(--pinkink)}
+.steplist li.done::before{background:var(--em);color:var(--onem);content:"✓"}
+/* study */
+.mods{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}
+.modnav{display:grid;gap:6px;align-content:start;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+label.msel{display:none}
+.modnav button{justify-content:space-between;border-color:var(--line);text-align:left;line-height:1.25;padding:10px 14px;flex:none}
+.modnav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* quiz */
+.qcard{border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--bg)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{justify-content:flex-start;text-align:left;border-color:var(--line);width:100%;padding:12px 14px}
+.opt.right{background:color-mix(in srgb,var(--good) 18%,var(--bg));border-color:var(--good)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-color:var(--bad)}
+.expl{border-left:4px solid var(--em);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.bar .t i{display:block;height:100%;background:var(--em)}
+/* osce */
+.timer{font-size:clamp(44px,8vw,72px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--em);flex:none}
+.say{background:var(--pink);color:var(--pinkink);border-radius:14px 14px 14px 4px;padding:12px 16px;margin:8px 0}
+.say.me{background:color-mix(in srgb,var(--em) 16%,var(--bg));color:var(--ink);border-radius:14px 14px 4px 14px}
+/* flashcards */
+.fc{perspective:1200px;max-width:640px;margin:0 auto}
+.fci{position:relative;min-height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fside{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(19px,2.6vw,24px);font-weight:700;border:2px solid var(--ink)}
+.ffront{background:var(--bg)}
+.fback{background:var(--em);color:var(--onem);transform:rotateY(180deg);font-size:18px;font-weight:500}
+.boxes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+/* planner */
+.week{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.week h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.week.now{border:2px solid var(--em)}
+/* walkthrough */
+.stage{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(20px,4vw,40px);min-height:320px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:center}
+.stage .vis{display:grid;place-items:center}
+.prog{height:6px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:9px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;background:var(--em);transition:width .3s}
+.vlink{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.vlink .ic{width:64px;height:64px;border-radius:12px;background:var(--em);display:grid;place-items:center}
+.speak{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:9;box-shadow:0 6px 20px #0004;max-width:calc(100vw - 32px)}
+.speak.on{display:flex}
+.speak button{background:var(--em);border-color:var(--em);color:var(--onem);min-height:38px;padding:6px 14px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.on{display:flex}.modal>div{background:var(--bg);color:var(--ink);border-radius:18px;max-width:560px;width:100%;padding:24px;max-height:90vh;overflow:auto;border:2px solid var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}
+@media(max-width:900px){.road,.mods,.grid2{grid-template-columns:minmax(0,1fr)}.modnav{display:none}label.msel{display:grid}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pockets{gap:9px}.pk{aspect-ratio:1/1.15}.pk span{display:none}.pk b{font-size:20px}.lab{display:none}.steplist li{grid-template-columns:40px minmax(0,1fr)}.steplist li .row{grid-column:2}table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="rx" aria-hidden="true">Rx</div><div><b>Ontario Pharmacist Path</b><span>For international pharmacy graduates (IPGs)</span></div></div>
+  <div class="lab" aria-label="Your label"><i>Goal</i><span>Licensed pharmacist, Ontario</span><i>Rules checked</i><span>5 Dec 2026</span></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap" id="tabs">
+  <a href="#roadmap">Roadmap</a><a href="#study">Study</a><a href="#quiz">Practice MCQ</a><a href="#osce">OSCE cases</a><a href="#cards">Flashcards</a><a href="#planner">Planner</a><a href="#watch">Watch &amp; listen</a>
+</div></nav>
+<main class="wrap">
+
+<section class="view" id="v-roadmap">
+  <h1>Every step to your Ontario licence</h1>
+  <p class="muted">Tap a pocket to read what to do, then pop it when it's done. Your progress stays in this browser.</p>
+  <div class="road">
+    <div class="blister">
+      <div class="top"><div><div class="big" id="doneN">0 of 10</div><div class="muted small">steps done</div></div><div class="small muted" id="nextUp"></div></div>
+      <div class="pockets" id="pockets"></div>
+      <div class="meter"><i id="meter" style="width:0"></i></div>
+    </div>
+    <div class="label" id="stepLabel"></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Jan 2027</b>PEBC Evaluating Exam no longer required. October 2026 was the last sitting.</div>
+    <div class="fact"><b>Part I → Part II</b>Under the new pathway you must pass the MCQ before you can apply for the OSCE.</div>
+    <div class="fact"><b>1st attempt</b>If you don't pass both PEBC parts on the first try, Ontario requires the U of T IPG bridging program.</div>
+    <div class="fact"><b>About $5,660</b>OCP's estimate: about $430 College fees plus about $5,231 third-party fees, before annual fees and insurance.</div>
+    <div class="fact"><b>5 to 18 months</b>OCP's estimate for the Ontario steps once PEBC is passed on the first attempt.</div>
+  </div>
+  <h2 style="margin-top:36px">Checklist view</h2>
+  <ol class="steplist" id="stepList"></ol>
+  <div class="pinkb" style="margin-top:24px"><b>Always confirm with the official sources.</b> Rules, dates and fees change. This app was checked against <a href="https://pebc.ca/pharmacists/new_pathway/">PEBC's new IPG pathway page</a> and <a href="https://ocpinfo.com/applicants/registration-requirements/">OCP's registration requirements</a> on 5 December 2026. PEBC says its pathway page is the governing source; contact pebcinfo@pebc.ca with pathway questions.</div>
+</section>
+
+<section class="view" id="v-study">
+  <h1>Study modules</h1>
+  <p class="muted">A full course of 30 modules organised by the PEBC Qualifying Exam blueprint (effective May 2026). Work through them in order, press Listen to hear any module read aloud, then practise its questions. Summaries are original and simplified: confirm details in current Canadian guidelines and product monographs.</p>
+  <div class="panel" style="margin-bottom:18px"><div class="row" style="justify-content:space-between"><b id="courseN"></b><input type="search" id="modFind" placeholder="Search the course, e.g. warfarin" aria-label="Search the course" style="font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg);color:var(--ink);flex:1;max-width:340px"></div><div class="meter"><i id="courseM" style="width:0"></i></div></div>
+  <label class="f msel" style="margin-bottom:14px">Module<select id="modSel"></select></label>
+  <div class="mods"><div class="modnav" id="modNav"></div><div id="modBody"></div></div>
+  <h2 style="margin-top:36px">Where the marks are</h2>
+  <p class="muted small">Approximate competency weights from PEBC's 2026 blueprint.</p>
+  <div class="scroll"><table><thead><tr><th>Competency area</th><th class="n">Part I MCQ</th><th class="n">Part II OSCE</th></tr></thead><tbody id="bpRows"></tbody></table></div>
+  <h2 style="margin-top:36px">Go deeper: PEBC’s recommended references</h2>
+  <p class="muted">PEBC lists these textbooks and resources. It does not endorse any prep material. Use them to fill the gaps your quiz scores show.</p>
+  <div class="grid3"><div class="panel"><h3>Clinical care</h3><ul class="k small"><li>Applied Therapeutics (Zeind et al.)</li><li>DiPiro’s Pharmacotherapy</li><li>Pharmacotherapy: Principles and Practice</li><li>Basic Skills in Interpreting Laboratory Data</li><li>Patient Assessment in Pharmacy Practice</li><li>Briggs Drugs in Pregnancy and Lactation</li><li>Clinical Handbook of Psychotropic Drugs</li></ul></div>
+  <div class="panel"><h3>Distribution, evidence, communication, ethics</h3><ul class="k small"><li>Stoklosa and Ansel’s Pharmaceutical Calculations</li><li>Pharmacy Management in Canada</li><li>Drug Information: A Guide for Pharmacists</li><li>How to Read a Paper; Users’ Guide to the Medical Literature</li><li>Communication Skills in Pharmacy Practice</li><li>Ethics in Pharmacy Practice</li></ul></div>
+  <div class="panel"><h3>Free and online</h3><ul class="k small"><li>Canadian clinical practice guidelines (Hypertension Canada, Diabetes Canada, CCS, CTS)</li><li>Bugs &amp; Drugs, CredibleMeds, Choosing Wisely Canada</li><li>Therapeutics Initiative (UBC), NAPRA model standards, Health Canada</li><li>Subscription: CPS, RxFiles, RxVigilance, UpToDate, DynaMed</li></ul><a href="https://pebc.ca/pharmacists/qualifying-examination/preparing-for-the-examination/references-and-learning-resources/" target="_blank" rel="noopener">PEBC references page</a></div></div>
+</section>
+
+<section class="view" id="v-quiz">
+  <h1>Practice MCQ bank</h1>
+  <p class="muted">Original practice questions written for this app in the PEBC style; they are not PEBC questions. Every answer is taught in the app’s study modules, and each explanation links to its module.</p>
+  <div class="row" style="margin-bottom:18px">
+    <label class="f">Topic<select id="qCat"></select></label>
+    <label class="f">Mode<select id="qMode"><option value="practice">Practice, instant feedback</option><option value="mock">Mini mock, 20 questions, 30 min</option><option value="mock50">Mock exam, 50 questions, 75 min</option><option value="mock100">Full mock, 100 questions, 150 min</option><option value="missed">Only questions I missed</option></select></label>
+    <button class="pri" id="qStart" style="align-self:end">Start</button>
+  </div>
+  <div class="grid2"><div id="qArea"></div><div><div class="panel"><h3>Your scores by exam area</h3><div class="bars" id="qStats"></div><p class="small muted" id="qTotal" style="margin-top:10px"></p><button id="qReset" class="small">Reset quiz history</button></div></div></div>
+</section>
+
+<section class="view" id="v-osce">
+  <h1>OSCE case practice</h1>
+  <p class="muted">Sixteen original stations modelled on the PEBC Part II format: interactive stations with a simulated patient or health professional, and non-interactive written tasks. Play the patient's lines aloud, run the timer, then score yourself against the checklist.</p>
+  <div class="row" style="margin-bottom:18px"><label class="f">Station<select id="oSel"></select></label>
+  <label class="f">Practice timer<select id="oMin"><option value="5">5 min</option><option value="7" selected>7 min</option><option value="10">10 min</option></select></label></div>
+  <div id="oArea"></div>
+</section>
+
+<section class="view" id="v-cards">
+  <h1>Flashcards</h1>
+  <p class="muted">Tap the card to flip. Cards you know move up a box and come back less often.</p>
+  <div class="row" style="justify-content:center;margin-bottom:12px"><label class="f">Deck<select id="fDeck"></select></label></div>
+  <div class="boxes" id="fBoxes"></div>
+  <div class="fc" id="fc"><div class="fci" id="fci"><div class="fside ffront" id="fFront"></div><div class="fside fback" id="fBack"></div></div></div>
+  <div class="row" style="justify-content:center;margin-top:18px"><button id="fAgain">Again</button><button id="fSay">Listen</button><button class="pri" id="fGot">Got it</button></div>
+  <p class="small muted" style="text-align:center;margin-top:10px">Keys: space flips, 1 is again, 2 is got it.</p>
+</section>
+
+<section class="view" id="v-planner">
+  <h1>Study planner</h1>
+  <p class="muted">Set your exam date and weekly hours. The plan splits time by blueprint weight and moves you from content review to mock exams and OSCE practice.</p>
+  <div class="panel row" style="align-items:end;margin-bottom:22px">
+    <label class="f">Exam date<input type="date" id="pDate"></label>
+    <label class="f">Hours per week<input type="number" id="pHrs" min="3" max="40" value="12" style="width:7em"></label>
+    <label class="f">Exam<select id="pExam"><option value="mcq">Part I MCQ</option><option value="osce">Part II OSCE</option></select></label>
+    <button class="pri" id="pMake">Build my plan</button>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><span class="big" id="pDays" style="font-size:40px"></span> <span class="muted" id="pDaysL"></span></div><div class="small muted" id="pDone"></div></div>
+  <div class="grid3" id="pWeeks"></div>
+</section>
+
+<section class="view" id="v-watch">
+  <h1>Watch and listen</h1>
+  <p class="muted">Narrated walkthroughs play in your browser using your device's text-to-speech voice. The videos below are official PEBC samples and open on PEBC's video host.</p>
+  <div class="row" style="margin-bottom:14px"><label class="f">Walkthrough<select id="wSel"></select></label><label class="f">Voice<select id="vVoice"></select></label><label class="f">Speed<select id="vRate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></label></div>
+  <div class="stage"><div><div class="small" id="wCount" style="opacity:.75"></div><h2 id="wTitle" style="color:inherit"></h2><p id="wText" style="font-size:18px"></p><div class="row"><button class="pri" id="wPlay">Play</button><button id="wPrev" style="background:transparent;color:inherit;border-color:currentColor">Back</button><button id="wNext" style="background:transparent;color:inherit;border-color:currentColor">Next</button></div><div class="prog"><i id="wProg"></i></div></div><div class="vis" id="wVis"></div></div>
+  <h2 style="margin-top:36px">Official PEBC sample OSCE videos and stations</h2>
+  <div class="grid3" id="vids"></div>
+  <h2 style="margin-top:36px">Official sources to bookmark</h2>
+  <div class="grid3" id="srcs"></div>
+</section>
+</main>
+<footer><div class="wrap"><p><b>Independent study aid.</b> Ontario Pharmacist Path is not affiliated with, endorsed by, or connected to the Pharmacy Examining Board of Canada (PEBC), the Ontario College of Pharmacists (OCP), NAPRA or the University of Toronto. Practice questions and summaries are original and simplified; they are not official exam content and do not guarantee any result. Always confirm requirements with PEBC and OCP, and clinical facts with current guidelines and product monographs. Not medical advice for patients.</p><p><b>Privacy.</b> The app has no accounts, ads or tracking. Your progress stays only on this device. Requirements last verified 5 December 2026.</p><p><button id="aboutBtn" class="small">About and disclaimer</button> <span id="appVer" class="small">Version 1.0</span></p></div></footer>
+<div class="modal" id="disc" role="dialog" aria-modal="true" aria-labelledby="discT"><div><h2 id="discT">Before you start</h2><p>Ontario Pharmacist Path is a free, independent study companion for internationally educated pharmacists.</p><ul class="k"><li>It is <b>not affiliated with or endorsed by PEBC, OCP, NAPRA or any university</b>.</li><li>All practice questions are original. They are not real exam questions, and using this app does not guarantee a pass.</li><li>Rules, fees and dates change. Always confirm with <a href="https://pebc.ca" target="_blank" rel="noopener">pebc.ca</a> and <a href="https://ocpinfo.com" target="_blank" rel="noopener">ocpinfo.com</a>.</li><li>Clinical content is simplified for study and is not medical advice.</li><li>No accounts or tracking. Your progress is saved only on this device.</li></ul><button class="pri" id="discOk">I understand</button></div></div>
+<div class="speak" id="speak" role="status"><span id="speakT">Reading aloud…</span><button id="speakStop">Stop</button></div>
+
+<script src="course1.js"></script><script src="course2.js"></script><script src="course3.js"></script><script src="course4.js"></script><script src="q0.js"></script><script src="q1.js"></script><script src="q2.js"></script><script src="osce2.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const OCP='https://ocpinfo.com/applicants/registration-requirements/';
+const STEPS=[
+ {s:'Language test',t:'Prove English or French proficiency',b:['Take one approved test and have the score report sent directly from the testing organisation. OCP does not accept IELTS Online.','Your evidence must still be current when you make your final pharmacist application, so time it carefully.'],tbl:[['CELPIP General','8 in each of reading, writing, listening, speaking'],['IELTS Academic (test centre)','6 in each band, overall 7'],['IELTS General Training','Reading 6.5, writing 6.5, listening 7.5, speaking 6.5'],['PTE Core','Reading 69, writing 79, listening 71, speaking 76'],['TOEFL iBT','Total 97, writing 25, speaking 27']],note:'OCP lists these minimums for tests dated up to 31 Dec 2025. Check the page for the criteria that apply to your test date.',l:[['OCP language proficiency requirements','https://ocpinfo.com/applicants/registration-requirements/language-proficiency/language-proficiency-requirements-for-pharmacists/']]},
+ {s:'Gateway + documents',t:'Enrol in Pharmacists’ Gateway Canada and complete PEBC Document Evaluation',b:['Create a candidate account in Pharmacists’ Gateway Canada (run by NAPRA) and pay the enrolment fee.','Complete PEBC’s Pharmacist Document Evaluation: degree, transcripts and licence documents verified from your home country. Start early, because it takes far longer than a few days.','It must be finished at least 2 business days before the exam application deadline. It is valid for five years, and once you pass Part I it stays valid for the rest of the pathway.','In your Gateway file, select Ontario as your provincial regulatory authority.'],l:[['PEBC new IPG pathway','https://pebc.ca/pharmacists/new_pathway/']]},
+ {s:'PEBC Part I MCQ',t:'Pass PEBC Qualifying Exam Part I (MCQ)',b:['From January 2027, eligible IPGs go straight to Part I. The Evaluating Exam ended with the October 2026 sitting.','Single-day, computer-based multiple-choice exam. Each question tests one competency through practice scenarios, judgment and problem solving.','Weights: clinical care about 50%, distribution about 20%, knowledge 11%, professionalism 12%, communication 4%, leadership 3%.','Four attempts are allowed. After three failed attempts PEBC requires remediation. PEBC offers an optional readiness assessment and a short sample exam.','The first sitting under the new pathway is February 2027 (applications closed 19 Nov 2026). Check PEBC’s schedule for later dates.'],l:[['PEBC Qualifying Exam overview','https://pebc.ca/pharmacists/qualifying-examination/general-information/'],['PEBC sample exam','https://pebc.ca/pharmacists/qualifying-examination/preparing-for-the-examination/part-i/sample-exam/']]},
+ {s:'PEBC Part II OSCE',t:'Pass PEBC Qualifying Exam Part II (OSCE)',b:['Apply after you pass Part I. If you passed the Evaluating Exam before it ended, you may take Parts I and II in either order.','Stations simulate real practice: counselling a simulated patient, talking to a simulated health professional, screening new prescriptions and checking filled ones, or answering in writing.','Weights: clinical care about 40%, communication 28%, professionalism 14%, distribution 8%, knowledge 7%, leadership 3%. Communication matters much more here than in Part I.','Assessors score you with standard criteria. You are expected to help while the patient is there, not just refer them away.'],l:[['PEBC OSCE format and sample stations','https://pebc.ca/pharmacists/qualifying-examination/preparing-for-the-examination/part-i-2/part-ii-format-of-examination-stations-and-sample-stations/']]},
+ {s:'OCP account',t:'Activate your Ontario College of Pharmacists account',b:['OCP confirms your PEBC results and language scores through the Gateway. There is no initial application fee.','Upload identity documents and proof of Canadian citizenship or legal status in Canada.'],l:[['OCP: IPG who passed PEBC on 1st attempt','https://ocpinfo.com/applicants/register-as-a-pharmacist/international-pharmacy-graduate-passed-pebc-qualifying-exam-on-1st-attempt/']]},
+ {s:'Intern registration',t:'Register as an intern with OCP',b:['You need personal professional liability insurance and a police background check, then apply and pay through your OCP account.','Enter each pharmacy where you will intern under the Workplace tab.','The intern certificate lasts one year. You need it to perform authorized acts and to do PACE.','You cannot practise pharmacy in Ontario, even under supervision, until you have graduated and registered as an intern.'],l:[['OCP registration requirements',OCP]]},
+ {s:'Jurisprudence exam',t:'Pass the Jurisprudence, Ethics and Professionalism Exam',b:['Required for everyone, with no exemptions. It tests Ontario pharmacy law, the Code of Ethics and professional standards.','Apply and pay through your OCP account. Use the Law and ethics module and flashcards in this app to prepare.','OCP lets you complete the jurisprudence exam, PACE and the PEBC Qualifying Exam in any order.'],l:[['OCP registration requirements',OCP]]},
+ {s:'PACE',t:'Pass PACE (Practice Assessment of Competence at Entry)',b:['A 35-hour orientation week at an Ontario pharmacy, followed straight away by a 70-hour supervised assessment over 2 to 3 weeks.','You choose a site from OCP’s list where you have never worked or volunteered. The assessor watches you throughout and rates you on the OPPCAT; they do not teach during the assessment.','Your intern certificate must be valid the whole time. If you are unsuccessful you get a profile and a coach, then retry at another site. After two unsuccessful attempts a Registration Committee panel decides next steps.'],l:[['OCP PACE candidate toolkit','https://ocpinfo.com/ocp-resources/candidate-toolkit-for-pace-pharmacist-applicants']]},
+ {s:'Bridging (if needed)',t:'Complete the U of T IPG program, if required',b:['OCP requires this bridging program if you did not pass both Part I and Part II of the PEBC Qualifying Exam on your first attempt.','It is run by the Leslie Dan Faculty of Pharmacy, University of Toronto, in class or online. If you passed both parts first time, mark this step done.'],l:[['OCP: IPG program requirement','https://ocpinfo.com/applicants/registration-requirements/education/international-pharmacy-graduate-ipg-program/'],['U of T admission requirements','https://www.pharmacy.utoronto.ca/node/1658']]},
+ {s:'Final licence',t:'Apply for your Certificate of Registration as a Pharmacist',b:['Keep your liability insurance active, make sure your police check and language evidence are current, and name a Designated Practice Assessment site in Ontario.','Apply and pay the application and new-applicant registration fees through your account.','If more than two years have passed since you passed the PEBC Qualifying Exam, OCP refers your application to a Registration Committee panel.','Then you are a licensed pharmacist in Ontario.'],l:[['OCP: IPG registration steps','https://ocpinfo.com/applicants/register-as-a-pharmacist/international-pharmacy-graduate-passed-pebc-qualifying-exam-on-1st-attempt/']]}
+];
+const BP=[['Clinical care',50,40],['Distribution',20,8],['Knowledge and expertise',11,7],['Communication and collaboration',4,28],['Leadership and stewardship',3,3],['Professionalism',12,14]];
+const MODS=window.MODS||[];
+const AREAS={'1A':'Clinical care','1B':'Distribution','2':'Knowledge and expertise','3':'Communication','4':'Leadership and stewardship','5':'Professionalism'};
+const CATS={};MODS.forEach(m=>CATS[m.id]=m.n);
+const Q=window.Q||[];
+const OSCE=[
+ {t:'New inhaler counselling',type:'Interactive, simulated patient',task:'Mira, 34, has a new prescription for budesonide-formoterol 200/6 mcg, 1 inhalation as needed for asthma symptoms. Counsel her.',open:'Hi, my doctor gave me this new puffer. I already have a blue one. Do I still need that?',lines:[['If asked about current use','I use the blue one about four times a week, sometimes at night.'],['If asked about technique','I just push it and breathe in, I think?'],['If asked about other medicines or allergies','No other medicines. No allergies.'],['If asked about concerns','I heard steroids make you gain weight.']],chk:['Introduces self and confirms patient identity','Uses open questions to find what she knows','Assesses current asthma control (daytime use, night waking)','Explains this inhaler replaces the blue reliever for symptoms','Explains how it works: controller and fast reliever in one','Demonstrates correct technique and asks her to show it back','Advises rinsing mouth after use','Addresses steroid worry: low inhaled dose, few body-wide effects','Explains maximum daily inhalations and when to seek urgent care','Arranges follow-up and invites questions']},
+ {t:'Cough and cold with hypertension',type:'Interactive, simulated patient, self-care',task:'A man, 58, asks for a cold medicine with a decongestant. Assess and recommend.',open:'Can you give me the strongest cold and sinus pills you have? My nose is completely blocked.',lines:[['If asked about symptoms and duration','Runny then stuffy nose, sore throat, started three days ago. No fever.'],['If asked about conditions','I have high blood pressure. I take amlodipine.'],['If asked about red flags','No facial pain, no shortness of breath, no chest pain.'],['If asked what he tried','Nothing yet.']],chk:['Gathers who it is for, symptoms, duration','Screens for red flags (high fever, symptoms over 10 days, breathing problems)','Identifies hypertension and current medicines','Explains oral decongestants can raise blood pressure','Recommends saline rinse or spray, fluids, rest','Offers short-term intranasal decongestant up to 3 days if appropriate','Offers acetaminophen for sore throat or aches','Explains expected course and when to see a doctor','Checks understanding with teach-back']},
+ {t:'Minor ailment: urinary tract infection',type:'Interactive, simulated patient, prescribing',task:'Priya, 28, thinks she has a bladder infection. Assess and, if appropriate, prescribe under Ontario minor-ailment rules.',open:'It burns when I pee and I keep needing to go. I had this last year too.',lines:[['If asked about onset','Two days ago.'],['If asked about red flags','No fever, no back or side pain, no vaginal discharge, no blood.'],['If asked about pregnancy','Not pregnant, I have an IUD.'],['If asked about allergies, medicines, conditions','No allergies, no medicines, healthy.'],['If asked about past UTIs','One last year, treated fine.']],chk:['Obtains consent for assessment','Confirms symptoms consistent with uncomplicated cystitis','Screens for red flags: fever, flank pain, pregnancy, recurrence, discharge','Checks allergies, medicines and kidney function concerns','Selects appropriate first-line therapy and explains dose and duration','Counsels on side effects and fluid intake','Gives clear criteria to seek care (no improvement in 48 to 72 hours, fever, flank pain)','Documents and notifies her primary care provider']},
+ {t:'Call the prescriber: statin interaction',type:'Interactive, simulated health professional',task:'Mr. Lee takes simvastatin 40 mg daily. A walk-in clinic doctor has prescribed clarithromycin 500 mg BID for 7 days for pneumonia. Call Dr. Shah.',open:'Dr. Shah speaking. I have patients waiting, what’s the issue?',lines:[['If you explain the interaction','Hmm, I didn’t know he was on simvastatin. What do you suggest?'],['If you suggest an alternative','Doxycycline works for me. Make it 100 mg twice daily for 7 days.'],['If you suggest holding simvastatin','Fine, he can hold it during treatment.']],chk:['Identifies self, pharmacy and patient clearly','States the problem concisely (SBAR situation)','Gives relevant background (current simvastatin dose)','Explains risk: raised statin levels, myopathy and rhabdomyolysis','Makes a specific recommendation (alternative antibiotic or hold statin)','Confirms the agreed plan, dose and duration','Remains professional under time pressure','States they will document and counsel the patient']},
+ {t:'Screen new prescriptions',type:'Non-interactive, written task',task:'Review this prescription and write the problems and your actions. Prescription for Ann, 64, rheumatoid arthritis: "Methotrexate 2.5 mg tablets, take 3 tablets daily. Folic acid 1 mg daily. Ibuprofen 400 mg TID. Mitte 3 months."',open:'(Written station. Read the prescription and list problems before checking the answer key.)',lines:[['Patient profile','Kidney function: eGFR 52. Also takes ramipril 10 mg daily.']],chk:['Flags methotrexate frequency: RA dosing is once weekly, not daily','Identifies NSAID with methotrexate raises toxicity, especially with reduced kidney function','Identifies NSAID plus ACE inhibitor kidney risk','Notes folic acid is usually given on non-methotrexate days or daily per prescriber','Plans to contact prescriber before dispensing','Recommends monitoring: CBC, liver enzymes, creatinine','Documents the intervention']},
+ {t:'Disclose a dispensing error',type:'Interactive, simulated patient, professionalism',task:'Mr. Brown received metoprolol instead of metformin yesterday. He is at the counter and upset.',open:'You gave me the wrong pills! I took two already. What is wrong with you people?',lines:[['If asked how he feels','A bit dizzy this morning. Otherwise okay.'],['If asked about vitals or home monitor','I don’t have a monitor.'],['If you apologise and explain','Okay… so what happens now?']],chk:['Stays calm and acknowledges his feelings','Assesses his health right away (dizziness, heart rate, blood pressure, blood sugar)','Arranges medical assessment if needed','Apologises sincerely and explains what happened factually','Provides the correct medicine and counsels','Explains how the error will be reported and prevented (AIMS)','Documents and informs the prescriber','Offers follow-up and contact information']},
+ {t:'Emergency contraception request',type:'Interactive, simulated patient',task:'A woman, 24, asks for "the morning-after pill". Assess and counsel.',open:'Hi, I need the morning-after pill. Can I just buy it?',lines:[['If asked about timing','The condom broke last night, about 14 hours ago.'],['If asked about weight','About 82 kg.'],['If asked about medicines','Nothing regular.'],['If asked about last period','Started about two weeks ago, normal.']],chk:['Provides privacy and a non-judgmental tone','Asks about timing of unprotected intercourse','Asks about weight and medicines (enzyme inducers)','Explains levonorgestrel may be less effective above 75 to 80 kg','Mentions copper IUD and ulipristal as more effective options and how to get them','Counsels on side effects and what to do if vomiting within 2 to 3 hours','Advises pregnancy test if period is over 7 days late','Discusses ongoing contraception and STI testing']}
+];
+const OSCE_ALL=OSCE.concat(window.OSCE2||[]);
+const CARDS=[
+ ['law','What are the four requirements OCP says cannot be exempted?','Education, the Jurisprudence Ethics and Professionalism Exam, PACE, and the PEBC Qualifying Exam.'],
+ ['law','How long is the OCP intern certificate valid?','One year.'],
+ ['law','How long is PACE?','A 35-hour orientation week, then a 70-hour assessment over 2 to 3 weeks.'],
+ ['law','When does Ontario require the U of T IPG bridging program?','When you did not pass both PEBC Qualifying Exam parts on the first attempt.'],
+ ['law','How long is PEBC Document Evaluation valid?','Five years. After you pass Part I it stays valid for the rest of the pathway.'],
+ ['law','PEBC attempt limit per part?','Four attempts. Remediation is required after three failures.'],
+ ['law','Schedule II vs Schedule III?','Schedule II: behind the counter, pharmacist intervention. Schedule III: self-selection area inside the pharmacy, pharmacist available.'],
+ ['law','Ontario health privacy law?','PHIPA, the Personal Health Information Protection Act.'],
+ ['law','Ontario’s medication incident program?','AIMS: Assurance and Improvement in Medication Safety.'],
+ ['law','Age of consent to treatment in Ontario?','No set age. It depends on capacity (Health Care Consent Act).'],
+ ['clin','ACE inhibitor cough: what next?','Switch to an ARB.'],
+ ['clin','Metformin and kidney function?','Contraindicated when eGFR is under 30.'],
+ ['clin','SADMANS stands for?','Sulfonylureas, ACE inhibitors, Diuretics, Metformin, ARBs, NSAIDs, SGLT2 inhibitors: pause on sick days.'],
+ ['clin','Hypoglycemia rule?','15 g fast carbohydrate, recheck in 15 minutes.'],
+ ['clin','Levothyroxine and calcium?','Separate by at least 4 hours.'],
+ ['clin','Apixaban dose reduction criteria (AF)?','Two of: age 80 or over, weight 60 kg or less, SCr 133 µmol/L or more.'],
+ ['clin','Four pillars of HFrEF?','ARNI or ACE inhibitor or ARB, beta-blocker, MRA, SGLT2 inhibitor.'],
+ ['clin','Lithium toxicity signs?','Coarse tremor, vomiting, diarrhea, ataxia, confusion.'],
+ ['clin','Clozapine monitoring?','Absolute neutrophil count (ANC).'],
+ ['clin','Codeine in children?','Contraindicated under 12 years.'],
+ ['clin','Pregnancy-safe antihypertensives?','Labetalol, nifedipine XL, methyldopa.'],
+ ['clin','First-line uncomplicated cystitis?','Nitrofurantoin 5 days, fosfomycin single dose, or TMP-SMX if resistance allows.'],
+ ['clin','H. pylori in Canada?','14-day quadruple therapy (bismuth or concomitant).'],
+ ['clin','Shingles vaccine schedule?','Recombinant zoster vaccine, age 50 and over, 2 doses 2 to 6 months apart.'],
+ ['clin','Naloxone nasal dose?','4 mg spray, call 911, repeat every 2 to 3 minutes if no response.'],
+ ['clin','Mild asthma, age 12 and over?','As-needed budesonide-formoterol or daily low-dose ICS. Not SABA alone.'],
+ ['clin','Strong CYP3A4 inhibitors to watch?','Clarithromycin, ketoconazole, itraconazole, ritonavir, grapefruit juice.'],
+ ['clin','Levonorgestrel EC window?','Best within 72 hours; may be less effective above 75 to 80 kg.'],
+ ['calc','Cockcroft-Gault (SI)?','(140 − age) × kg × 1.23 (men) or 1.04 (women) ÷ SCr µmol/L.'],
+ ['calc','1:1000 w/v means?','1 g in 1000 mL.'],
+ ['calc','Drip rate formula?','mL × drop factor ÷ minutes.'],
+ ['calc','Acetaminophen pediatric dose?','10 to 15 mg/kg every 4 to 6 hours, max 75 mg/kg/day.'],
+ ['comm','SBAR?','Situation, Background, Assessment, Recommendation.'],
+ ['comm','Three prime questions?','What is it for? How should you take it? What should you expect?'],
+ ['comm','Teach-back?','Ask the patient to explain or show in their own words to confirm understanding.'],
+ ['comm','How to end an OSCE counselling station?','Summarise, give follow-up and red flags, ask for questions.']
+];
+MODS.forEach(m=>m.dr.forEach(d=>CARDS.push(['drug',d[0]+' \u00b7 '+m.n,d[1]])));
+const DECKS={all:'All cards',law:'Ontario law and pathway',clin:'Clinical pearls',drug:'Drug facts (from the course)',calc:'Calculations',comm:'Communication'};
+const WALK={
+ road:{n:'Ontario licensure in ten steps',s:STEPS.map((x,i)=>({t:(i+1)+'. '+x.s,x:x.t+'. '+x.b[0],v:i}))},
+ osce:{n:'How to run an OSCE counselling station',s:[
+  {t:'Read the door sign',x:'Before entering, read the task carefully. Note who the patient is, what is asked, and any documents. Plan your first two questions.',v:'door'},
+  {t:'Introduce and build rapport',x:'Greet the patient, say your name and that you are the pharmacist. Confirm who you are speaking with and ask permission to talk privately.',v:'hi'},
+  {t:'Gather information',x:'Use open questions. Ask about symptoms, duration, other conditions, medicines and allergies. Screen for red flags early.',v:'ask'},
+  {t:'Assess and decide',x:'Think aloud briefly. Identify the drug therapy problem and choose the safest effective option. Refer only when truly needed, and still help in the moment.',v:'think'},
+  {t:'Counsel clearly',x:'Explain what, how, when, how long, side effects and what to do about them, in plain language and small chunks.',v:'talk'},
+  {t:'Check understanding',x:'Use teach-back. Ask the patient to tell you how they will take the medicine.',v:'back'},
+  {t:'Close safely',x:'Summarise, give follow-up and red flags for when to seek help, ask for questions, and thank the patient.',v:'close'}]},
+ call:{n:'Calling a prescriber with SBAR',s:[
+  {t:'Situation',x:'Identify yourself, your pharmacy and the patient. State the problem in one sentence.',v:'S'},
+  {t:'Background',x:'Give only the facts that matter: the relevant medicines, doses, kidney function or allergies.',v:'B'},
+  {t:'Assessment',x:'Explain your clinical concern and the risk to the patient.',v:'A'},
+  {t:'Recommendation',x:'Offer a specific, safe alternative with dose and duration. Confirm the agreed plan and say you will document it.',v:'R'}]}
+};
+const VIDS=[
+ ['Sample station 1: cancer pain control','Interactive station with a simulated patient. Official PEBC video.','https://player.vimeo.com/video/491381705','play'],
+ ['Sample station 2: travellers’ diarrhea','Interactive self-care station. Official PEBC video.','https://player.vimeo.com/video/493414748','play'],
+ ['Sample station 3: screening new prescriptions','Non-interactive station. PEBC PDF.','https://pebc.ca/wp-content/uploads/pdfs/Qual%20EN/Sample_Station_3_Screening_New_Prescriptions.pdf','doc'],
+ ['Sample station 4: checking prepared medications','Non-interactive station. PEBC PDF.','https://pebc.ca/wp-content/uploads/pdfs/Qual%20EN/Sample_Station_4_Checking_Prepared_Medications.pdf','doc'],
+ ['Sample station 5: warfarin and carbamazepine','Interactive station with a simulated health professional. PEBC PDF.','https://pebc.ca/wp-content/uploads/pdfs/Qual%20EN/Sample_Station_5_Warfarin_Carbamazepine_Interaction.pdf','doc'],
+ ['All sample stations and OSCE format','PEBC’s Part II format page with every sample.','https://pebc.ca/pharmacists/qualifying-examination/preparing-for-the-examination/part-i-2/part-ii-format-of-examination-stations-and-sample-stations/','doc']
+];
+const SRCS=[
+ ['PEBC: new IPG certification pathway','https://pebc.ca/pharmacists/new_pathway/'],
+ ['PEBC: Qualifying Exam blueprint','https://pebc.ca/pharmacists/qualifying-examination/preparing-for-the-examination/examination-blueprint/'],
+ ['PEBC: Part I sample exam','https://pebc.ca/pharmacists/qualifying-examination/preparing-for-the-examination/part-i/sample-exam/'],
+ ['OCP: registration requirements',OCP],
+ ['OCP: IPG registration steps','https://ocpinfo.com/applicants/register-as-a-pharmacist/international-pharmacy-graduate-passed-pebc-qualifying-exam-on-1st-attempt/'],
+ ['OCP: language proficiency','https://ocpinfo.com/applicants/registration-requirements/language-proficiency/language-proficiency-requirements-for-pharmacists/'],
+ ['OCP: PACE candidate toolkit','https://ocpinfo.com/ocp-resources/candidate-toolkit-for-pace-pharmacist-applicants'],
+ ['OCP: IPG bridging program rule','https://ocpinfo.com/applicants/registration-requirements/education/international-pharmacy-graduate-ipg-program/'],
+ ['U of T: IPG program admission','https://www.pharmacy.utoronto.ca/node/1658']
+];
+
+/* state */
+const KEY='onpharm-v1';
+let S={done:{},sel:0,q:{},hist:[],box:{},plan:null,pdone:{},osce:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* speech */
+const synth=window.speechSynthesis;let voices=[];
+const vSel=$('#vVoice'),vRate=$('#vRate');
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^(en|fr)/i.test(v.lang));voices.sort((a,b)=>(b.lang==='en-CA')-(a.lang==='en-CA'));vSel.innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${v.name.replace(/[<>&]/g,'')} (${v.lang})</option>`).join(''):'<option>Default voice</option>'}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+const bar=$('#speak');
+const NTTS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
+function speak(text,onend){if(NTTS){NTTS.stop().catch(()=>{});$('#speakT').textContent='Reading aloud…';bar.classList.add('on');NTTS.speak({text,lang:'en-CA',rate:+vRate.value||1}).then(()=>{bar.classList.remove('on');onend&&onend()}).catch(()=>bar.classList.remove('on'));return true}
+ if(!synth){bar.classList.add('on');$('#speakT').textContent='Audio is not supported in this browser.';setTimeout(()=>bar.classList.remove('on'),2500);return false}
+ synth.cancel();const u=new SpeechSynthesisUtterance(text);const v=voices[+vSel.value];if(v)u.voice=v;u.rate=+vRate.value||1;
+ u.onend=()=>{bar.classList.remove('on');onend&&onend()};u.onerror=()=>bar.classList.remove('on');
+ $('#speakT').textContent='Reading aloud…';bar.classList.add('on');synth.speak(u);return true}
+const stopSpeak=()=>{NTTS&&NTTS.stop().catch(()=>{});synth&&synth.cancel();bar.classList.remove('on');wPlaying=false;$('#wPlay').textContent='Play'};
+$('#speakStop').onclick=stopSpeak;
+
+/* roadmap */
+function renderRoad(){
+ const n=STEPS.filter((_,i)=>S.done[i]).length;
+ $('#doneN').textContent=n+' of 10';$('#meter').style.width=n*10+'%';
+ const nx=STEPS.findIndex((_,i)=>!S.done[i]);
+ $('#nextUp').textContent=nx<0?'All done. Congratulations!':'Next: '+STEPS[nx].s;
+ $('#pockets').innerHTML=STEPS.map((x,i)=>`<button class="pk${S.done[i]?' done':''}${S.sel===i?' sel':''}" data-i="${i}" aria-label="Step ${i+1}: ${x.s}${S.done[i]?', done':''}"><b>${i+1}</b><span>${x.s}</span></button>`).join('');
+ const st=STEPS[S.sel];
+ $('#stepLabel').innerHTML=`<div class="lh"><b>Step ${S.sel+1} of 10</b><span class="small">${S.done[S.sel]?'Done':'To do'}</span></div><div class="lb"><h2>${st.t}</h2><ul class="k">${st.b.map(x=>`<li>${x}</li>`).join('')}</ul>${st.tbl?`<div class="scroll"><table><thead><tr><th>Test</th><th>Minimum scores</th></tr></thead><tbody>${st.tbl.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><p class="small muted" style="margin-top:8px">${st.note}</p>`:''}<p class="small">${st.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(' · ')}</p><div class="row"><button class="pri" id="tog">${S.done[S.sel]?'Mark not done':'Mark done'}</button><button id="sayStep">Listen</button>${S.sel<9?'<button id="nxt">Next step</button>':''}</div></div>`;
+ $('#stepList').innerHTML=STEPS.map((x,i)=>`<li class="${S.done[i]?'done':''}"><div><b>${x.t}</b><div class="small muted">${x.b[0]}</div></div><div class="row"><button class="small" data-open="${i}">Details</button></div></li>`).join('');
+}
+$('#v-roadmap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i){S.sel=+b.dataset.i;save();renderRoad()}
+ else if(b.id==='tog'){S.done[S.sel]=!S.done[S.sel];save();renderRoad()}
+ else if(b.id==='nxt'){S.sel++;save();renderRoad()}
+ else if(b.id==='sayStep'){const st=STEPS[S.sel];speak(st.t+'. '+st.b.join(' '))}
+ else if(b.dataset.open){S.sel=+b.dataset.open;save();renderRoad();$('#stepLabel').scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* study */
+let mod=0;
+const AORD=['1A','1B','2','3','4','5'];
+S.read=S.read||{};
+function renderStudy(){
+ const f=($('#modFind').value||'').toLowerCase();
+ const hit=m=>!f||JSON.stringify(m).toLowerCase().includes(f);
+ $('#modNav').innerHTML=AORD.map(a=>{const ms=MODS.map((m,i)=>[m,i]).filter(([m])=>m.a===a&&hit(m));return ms.length?`<div class="small muted" style="margin-top:8px;font-weight:700">${AREAS[a]}</div>`+ms.map(([m,i])=>`<button class="${i===mod?'on':''}" data-m="${i}"><span>${m.n}</span><span class="small">${S.read[m.id]?'✓':''}</span></button>`).join(''):''}).join('')||'<p class="small muted">No module matches that search.</p>';
+ $('#modSel').innerHTML=MODS.map((m,i)=>(i===mod||hit(m))?`<option value="${i}" ${i===mod?'selected':''}>${AREAS[m.a]}: ${m.n}${S.read[m.id]?' ✓':''}</option>`:'').join('');
+ const m=MODS[mod];const qs=Q.filter(q=>q[0]===m.id).length;const rd=MODS.filter(x=>S.read[x.id]).length;
+ $('#courseN').textContent=`${rd} of ${MODS.length} modules complete`;$('#courseM').style.width=(rd/MODS.length*100)+'%';
+ $('#modBody').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><span class="tag g">${AREAS[m.a]}</span><span class="small muted">Module ${mod+1} of ${MODS.length} · ${qs} practice questions</span></div><h2 style="margin-top:12px">${m.n}</h2>
+ ${m.sec.map(s=>`<h3 style="margin-top:18px">${s.h}</h3><ul class="k">${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
+ ${m.dr.length?`<h3 style="margin-top:18px">Key drugs</h3><div class="scroll"><table class="stack"><thead><tr><th>Drug or class</th><th>What to know</th></tr></thead><tbody>${m.dr.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${m.co.length?`<div class="pinkb" style="margin-top:18px"><b>Counselling points</b><ul class="k" style="margin:6px 0 0">${m.co.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${qs?`<details style="margin-top:18px" class="panel" id="wex"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Exam-style worked examples (${qs}): try the quiz first, then review</summary>${Q.map((q,i)=>[q,i]).filter(([q])=>q[0]===m.id).map(([q])=>`<div class="expl" style="margin:10px 0"><b>${q[1]}</b><br>Answer: ${q[2][q[3]]}. ${q[4]}</div>`).join('')}</details>`:''}
+ <div class="row" style="margin-top:18px"><button class="pri" id="sayMod">Listen to this module</button>${qs?`<button id="quizMod">Practise ${qs} questions</button>`:''}<button id="readMod">${S.read[m.id]?'Mark not complete':'Mark complete'}</button>${mod<MODS.length-1?'<button id="nextMod">Next module</button>':''}</div></div>`;
+ $('#bpRows').innerHTML=BP.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${r[2]}%</td></tr>`).join('');
+}
+const modText=m=>m.n+'. '+m.sec.map(s=>s.h+'. '+s.b.join(' ')).join(' ')+(m.dr.length?' Key drugs. '+m.dr.map(d=>d[0]+': '+d[1]).join(' '):'')+(m.co.length?' Counselling points. '+m.co.join(' '):'');
+$('#modFind').addEventListener('input',renderStudy);
+$('#modSel').addEventListener('change',e=>{mod=+e.target.value;renderStudy()});
+$('#v-study').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){mod=+b.dataset.m;renderStudy();if(innerWidth<900)$('#modBody').scrollIntoView({behavior:'smooth'})}
+ else if(b.id==='sayMod'){speak(modText(MODS[mod]))}
+ else if(b.id==='readMod'){S.read[MODS[mod].id]=!S.read[MODS[mod].id];save();renderStudy()}
+ else if(b.id==='nextMod'){mod++;renderStudy();$('#v-study').scrollIntoView()}
+ else if(b.id==='quizMod'){$('#qCat').value=MODS[mod].id;$('#qMode').value='practice';location.hash='quiz';setTimeout(startQuiz,0)}});
+
+/* quiz */
+$('#qCat').innerHTML='<option value="all">All topics</option>'+AORD.map(a=>`<option value="area:${a}">All of ${AREAS[a]}</option>`).join('')+AORD.map(a=>`<optgroup label="${AREAS[a]}">${MODS.filter(m=>m.a===a&&Q.some(q=>q[0]===m.id)).map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</optgroup>`).join('');
+const areaOf=id=>(MODS.find(m=>m.id===id)||{}).a;
+let run=null,tick=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQuiz(){
+ const cat=$('#qCat').value,mode=$('#qMode').value;
+ let pool=Q.map((q,i)=>i).filter(i=>cat==='all'||Q[i][0]===cat||(cat.startsWith('area:')&&areaOf(Q[i][0])===cat.slice(5)));
+ if(mode==='missed')pool=pool.filter(i=>S.q[i]===false);
+ if(!pool.length){$('#qArea').innerHTML='<div class="panel"><h3>Nothing to show</h3><p>No questions match. Try another topic, or answer some questions first so missed ones can collect here.</p></div>';return}
+ const MK={mock:[20,30],mock50:[50,75],mock100:[100,150]}[mode];
+ pool=shuffle(pool);if(MK)pool=pool.slice(0,MK[0]);
+ clearInterval(tick);run={pool,i:0,mode,mock:!!MK,score:0,ans:[],end:MK?Date.now()+MK[1]*60000:0};
+ if(run.end)tick=setInterval(()=>{const l=run&&run.end-Date.now();const el=$('#qClock');if(!run||!el)return;if(l<=0){finish();return}el.textContent=Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')},1000);
+ showQ();
+}
+const fmtL=l=>Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0');
+function showQ(sel){
+ const qi=run.pool[run.i],q=Q[qi];const answered=sel!==undefined;
+ const fb=answered&&!run.mock;
+ $('#qArea').innerHTML=`<div class="qcard"><div class="row" style="justify-content:space-between"><span class="tag">${CATS[q[0]]}</span><span class="small muted">Question ${run.i+1} of ${run.pool.length}${run.end?' · <b id="qClock">'+fmtL(run.end-Date.now())+'</b> left':''}</span></div><p style="font-size:18px;font-weight:600;margin-top:14px">${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button class="opt${fb&&j===q[3]?' right':''}${fb&&j===sel&&sel!==q[3]?' wrong':''}" data-o="${j}" ${answered?'disabled':''}>${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>${fb?`<div class="expl"><b>${sel===q[3]?'Correct.':'Not quite. Answer: '+String.fromCharCode(65+q[3])+'.'}</b> ${q[4]}</div>`:''}<div class="row" style="margin-top:14px">${fb?'<button id="qSay">Listen to explanation</button>':''}${answered&&!run.mock?`<button id="qLearn" data-mod="${q[0]}">Study: ${CATS[q[0]]}</button>`:''}${answered?`<button class="pri" id="qNext">${run.i+1<run.pool.length?'Next question':'See results'}</button>`:''}<button id="qQuit">End</button></div></div>`;
+}
+function finish(){clearInterval(tick);if(!run)return;
+ const n=run.ans.length,c=run.ans.filter(a=>a.ok).length;const pct=n?Math.round(c/n*100):0;
+ S.hist.push({d:Date.now(),n,c,m:run.mode});save();
+ const wrong=run.ans.filter(a=>!a.ok);
+ $('#qArea').innerHTML=`<div class="qcard"><div class="big">${pct}%</div><p>${c} of ${n} correct${run.mock?' in mock exam mode':''}.</p>${wrong.length?`<h3>Review</h3>${wrong.map(a=>{const q=Q[a.qi];return `<div class="expl" style="margin-bottom:10px"><b>${q[1]}</b><br>Answer: ${q[2][q[3]]}. ${q[4]} <button class="small" id="qLearn" data-mod="${q[0]}" style="margin-top:6px">Study: ${CATS[q[0]]}</button></div>`}).join('')}`:'<p>Perfect run.</p>'}<button class="pri" id="qAgain">Start again</button></div>`;
+ run=null;renderStats();
+}
+$('#qStart').onclick=startQuiz;
+$('#qArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o&&run){const sel=+b.dataset.o,qi=run.pool[run.i],ok=sel===Q[qi][3];S.q[qi]=ok;run.ans.push({qi,ok});save();renderStats();if(run.mock){run.i+1<run.pool.length?(run.i++,showQ()):finish()}else showQ(sel)}
+ else if(b.id==='qNext'){run.i+1<run.pool.length?(run.i++,showQ()):finish()}
+ else if(b.id==='qSay'&&run){speak(Q[run.pool[run.i]][4])}
+ else if(b.id==='qLearn'){mod=MODS.findIndex(m=>m.id===b.dataset.mod);renderStudy();location.hash='study'}
+ else if(b.id==='qQuit'){finish()}
+ else if(b.id==='qAgain'){startQuiz()}});
+function renderStats(){
+ const sc=ids=>{const a=ids.filter(i=>S.q[i]!==undefined);const c=a.filter(i=>S.q[i]).length;return {a:a.length,t:ids.length,p:a.length?Math.round(c/a.length*100):0}};
+ const rows=AORD.map(a=>Object.assign({v:AREAS[a]},sc(Q.map((q,i)=>i).filter(i=>areaOf(Q[i][0])===a))));
+ const mods=MODS.map(m=>Object.assign({v:m.n},sc(Q.map((q,i)=>i).filter(i=>Q[i][0]===m.id)))).filter(r=>r.a>=2).sort((x,y)=>x.p-y.p).slice(0,5);
+ const bar=r=>`<div class="bar"><span>${r.v}</span><span class="t"><i style="width:${r.p}%"></i></span><span class="small" style="text-align:right">${r.a?r.p+'%':'–'}</span></div>`;
+ $('#qStats').innerHTML=rows.map(bar).join('')+(mods.length?'<h3 style="margin-top:16px">Weakest modules</h3>'+mods.map(bar).join(''):'');
+ const a=Object.keys(S.q).length,c=Object.values(S.q).filter(Boolean).length;
+ $('#qTotal').textContent=a?`${a} of ${Q.length} questions tried, ${Math.round(c/a*100)}% correct on latest attempts. ${Object.values(S.q).filter(v=>v===false).length} to review.`:`${Q.length} questions in the bank. Your scores appear here as you answer.`;
+}
+$('#qReset').onclick=()=>{S.q={};S.hist=[];save();renderStats()};
+function idleQuiz(){if(!run)$('#qArea').innerHTML=`<div class="qcard"><h3>Ready when you are</h3><p>${Q.length} original questions across ${Object.keys(CATS).length} topics. Practice mode explains every answer. Mock mode hides feedback until the end, like the real exam.</p><button class="pri" id="qAgain">Start practice</button></div>`}
+
+/* osce */
+$('#oSel').innerHTML=OSCE_ALL.map((o,i)=>`<option value="${i}">${o.t}</option>`).join('');
+let oT=null,oLeft=0;
+function renderOsce(){
+ const o=OSCE_ALL[+$('#oSel').value],k=$('#oSel').value;const sc=S.osce[k]||{};
+ clearInterval(oT);oT=null;oLeft=+$('#oMin').value*60;
+ $('#oArea').innerHTML=`<div class="grid2"><div><div class="label"><div class="lh"><b>Door sign</b><span class="small">${o.type}</span></div><div class="lb"><p style="font-size:18px">${o.task}</p><div class="row" style="align-items:center;gap:16px"><div class="timer" id="oClock">${fmt(oLeft)}</div><button class="pri" id="oGo">Start timer</button><button id="oRst">Reset</button></div></div></div>
+ <h3 style="margin-top:22px">Conversation</h3><div class="say"><b>Opening:</b> ${o.open} <button class="small" data-say="open" style="margin-left:6px">Play</button></div>
+ <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Patient script (reveal as you ask)</summary>${o.lines.map((l,i)=>`<div class="say"><b>${l[0]}:</b> ${l[1]} <button class="small" data-say="${i}">Play</button></div>`).join('')}</details></div>
+ <div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Assessor checklist</h3><span class="tag g" id="oScore"></span></div><p class="small muted">Tick what you did. Try the station first without looking.</p><div class="chk">${o.chk.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${sc[i]?'checked':''}><span>${c}</span></label>`).join('')}</div><button style="margin-top:12px" id="oClear">Clear ticks</button></div></div>`;
+ oScore();
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function oScore(){const o=OSCE_ALL[+$('#oSel').value];const sc=S.osce[$('#oSel').value]||{};const n=o.chk.filter((_,i)=>sc[i]).length;$('#oScore').textContent=`${n} of ${o.chk.length}`}
+$('#oSel').onchange=renderOsce;$('#oMin').onchange=renderOsce;
+$('#oArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=OSCE_ALL[+$('#oSel').value];
+ if(b.id==='oGo'){if(oT){clearInterval(oT);oT=null;b.textContent='Resume'}else{b.textContent='Pause';oT=setInterval(()=>{oLeft--;$('#oClock').textContent=fmt(Math.max(0,oLeft));if(oLeft<=0){clearInterval(oT);oT=null;$('#oClock').textContent='Time';speak('Time is up. Please leave the station.')}else if(oLeft===60)speak('One minute remaining.')},1000)}}
+ else if(b.id==='oRst')renderOsce();
+ else if(b.id==='oClear'){S.osce[$('#oSel').value]={};save();renderOsce()}
+ else if(b.dataset.say!==undefined){speak(b.dataset.say==='open'?o.open:o.lines[+b.dataset.say][1])}});
+$('#oArea').addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;const k=$('#oSel').value;S.osce[k]=S.osce[k]||{};S.osce[k][c]=e.target.checked;save();oScore()});
+
+/* flashcards */
+$('#fDeck').innerHTML=Object.entries(DECKS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let fCur=-1;
+function fPool(){const d=$('#fDeck').value;return CARDS.map((c,i)=>i).filter(i=>d==='all'||CARDS[i][0]===d)}
+function fNext(){const p=fPool();const min=Math.min(...p.map(i=>S.box[i]||1));const c=p.filter(i=>(S.box[i]||1)===min&&i!==fCur);const pick=c.length?c:p;fCur=pick[Math.floor(Math.random()*pick.length)];$('#fc').classList.remove('flip');setTimeout(()=>{$('#fFront').textContent=CARDS[fCur][1];$('#fBack').textContent=CARDS[fCur][2]},150);fBoxes()}
+function fBoxes(){const p=fPool();const b=[1,2,3].map(n=>p.filter(i=>(S.box[i]||1)===n).length);$('#fBoxes').innerHTML=['Learning','Reviewing','Known'].map((l,i)=>`<span class="tag${i===2?' g':''}">${l}: ${b[i]}</span>`).join('')}
+const fFlip=()=>$('#fc').classList.toggle('flip');
+const fMark=ok=>{if(fCur<0)return;S.box[fCur]=ok?Math.min(3,(S.box[fCur]||1)+1):1;save();fNext()};
+$('#fci').onclick=fFlip;$('#fAgain').onclick=()=>fMark(false);$('#fGot').onclick=()=>fMark(true);
+$('#fSay').onclick=()=>speak(CARDS[fCur][1]+' ... '+CARDS[fCur][2]);
+$('#fDeck').onchange=()=>{fCur=-1;fNext()};
+document.addEventListener('keydown',e=>{if(location.hash!=='#cards'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();fFlip()}else if(e.key==='1')fMark(false);else if(e.key==='2')fMark(true)});
+
+/* planner */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function makePlan(){
+ const date=$('#pDate').value,hrs=Math.max(3,Math.min(40,+$('#pHrs').value||12)),ex=$('#pExam').value;
+ const today=new Date();today.setHours(0,0,0,0);
+ const days=Math.round((parseD(date)-today)/864e5);const weeks=Math.max(1,Math.min(52,Math.ceil(days/7)));
+ const order=(ex==='mcq'?['1A','1B','5','2','3','4']:['3','1A','5','1B','2','4']).flatMap(a=>MODS.filter(m=>m.a===a).map(m=>m.id));
+ const contentW=Math.max(1,Math.round(weeks*.65));const out=[];
+ for(let w=0;w<weeks;w++){const start=new Date(today.getTime()+w*7*864e5);const tasks=[];
+  if(w<contentW){const per=Math.ceil(order.length/contentW);const ms=order.slice(w*per,w*per+per);const ms2=ms.length?ms:[order[w%order.length]];
+   const nm=ms2.map(id=>CATS[id]);tasks.push(`Study and listen: ${nm.join(', ')} (about ${Math.max(1,Math.round(hrs*.5))} h)`);tasks.push(`Practice MCQ for ${nm.length>1?'these modules':nm[0]}`);
+   tasks.push(`Flashcards: 15 minutes a day`);if(ex==='osce'||w%2)tasks.push(`OSCE case: ${OSCE_ALL[w%OSCE_ALL.length].t}`)}
+  else if(w<weeks-1){tasks.push(ex==='mcq'?'Mock exam: 50 or 100 questions, timed':'Mini mock: 20 questions, timed');tasks.push('Review every missed question');tasks.push(`OSCE case: ${OSCE_ALL[w%OSCE_ALL.length].t}${ex==='osce'?' (twice, with a study partner)':''}`);tasks.push('Re-read your two weakest modules');tasks.push('Flashcards: clear the Learning box')}
+  else{tasks.push('Light review only: flashcards and missed questions');tasks.push('Watch the PEBC sample station videos');tasks.push('Confirm exam time, location, ID and PEBC instructions');tasks.push('Sleep well the night before')}
+  out.push({s:ymd(start),t:tasks})}
+ S.plan={date,hrs,ex,weeks:out};S.pdone={};save();renderPlan();
+}
+function renderPlan(){
+ if(!S.plan){const d=new Date();d.setDate(d.getDate()+84);$('#pDate').value=ymd(d);makePlan();return}
+ $('#pDate').value=S.plan.date;$('#pHrs').value=S.plan.hrs;$('#pExam').value=S.plan.ex;
+ const today=new Date();today.setHours(0,0,0,0);const days=Math.round((parseD(S.plan.date)-today)/864e5);
+ $('#pDays').textContent=Math.max(0,days);$('#pDaysL').textContent=days===1?'day to your exam':'days to your exam';
+ let tot=0,dn=0;
+ $('#pWeeks').innerHTML=S.plan.weeks.map((w,i)=>{const st=parseD(w.s);const now=today>=st&&today<new Date(st.getTime()+7*864e5);return `<div class="week${now?' now':''}"><h3><span>Week ${i+1}</span><span class="small muted" style="white-space:nowrap">${st.toLocaleDateString('en-CA',{month:'short',day:'numeric'})}${now?' · this week':''}</span></h3><div class="chk">${w.t.map((t,j)=>{tot++;const k=i+'-'+j;if(S.pdone[k])dn++;return `<label><input type="checkbox" data-p="${k}" ${S.pdone[k]?'checked':''}><span>${t}</span></label>`}).join('')}</div></div>`}).join('');
+ $('#pDone').textContent=`${dn} of ${tot} tasks done · ${S.plan.hrs} h per week`;
+}
+$('#pMake').onclick=makePlan;
+$('#pWeeks').addEventListener('change',e=>{const k=e.target.dataset.p;if(!k)return;S.pdone[k]=e.target.checked;save();renderPlan()});
+
+/* walkthroughs */
+$('#wSel').innerHTML=Object.entries(WALK).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+let wi=0,wPlaying=false;
+const ICON={door:'M30 20h60v100H30z M75 70a4 4 0 1 0 0.1 0',hi:'M60 40a16 16 0 1 0 0.1 0 M30 120c0-25 60-25 60 0',ask:'M45 50a15 15 0 1 1 22 13c-6 3-7 7-7 13 M60 95v2',think:'M40 80a25 25 0 1 1 40 0v20H40z M48 110h24',talk:'M25 35h70v45H55l-15 15V80H25z',back:'M90 60a30 30 0 1 1-9-21 M90 30v15H75',close:'M35 70l18 18 35-40'};
+function wVis(v){
+ if(typeof v==='number'){return `<svg viewBox="0 0 200 200" width="220" height="220" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="14"/><circle cx="100" cy="100" r="86" fill="none" stroke="#00a86b" stroke-width="14" stroke-dasharray="${(v+1)/10*540} 540" transform="rotate(-90 100 100)" stroke-linecap="round"/><text x="100" y="118" text-anchor="middle" font-size="56" font-weight="800" fill="currentColor">${v+1}</text></svg>`}
+ if(v.length===1){return `<svg viewBox="0 0 200 200" width="220" height="220" aria-hidden="true"><rect x="30" y="30" width="140" height="140" rx="28" fill="#00a86b"/><text x="100" y="128" text-anchor="middle" font-size="84" font-weight="800" fill="#fff">${v}</text></svg>`}
+ return `<svg viewBox="0 0 120 150" width="200" height="220" aria-hidden="true"><rect x="5" y="5" width="110" height="140" rx="22" fill="#ffd6e0"/><path d="${ICON[v]}" fill="none" stroke="#5a1a2c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function renderW(){const w=WALK[$('#wSel').value],s=w.s[wi];
+ $('#wCount').textContent=`Part ${wi+1} of ${w.s.length}`;$('#wTitle').textContent=s.t;$('#wText').textContent=s.x;$('#wVis').innerHTML=wVis(s.v);$('#wProg').style.width=((wi+1)/w.s.length*100)+'%';
+ $('#wPrev').disabled=wi===0;$('#wNext').disabled=wi===w.s.length-1}
+function playW(){const w=WALK[$('#wSel').value];const s=w.s[wi];
+ const go=()=>{if(!wPlaying)return;if(wi<w.s.length-1){wi++;renderW();playW()}else{wPlaying=false;$('#wPlay').textContent='Play again'}};
+ if(!speak(s.t+'. '+s.x,go))setTimeout(go,Math.max(4000,s.x.length*60))}
+$('#wPlay').onclick=()=>{if(wPlaying){stopSpeak();return}const w=WALK[$('#wSel').value];if(wi===w.s.length-1&&$('#wPlay').textContent!=='Play')wi=0;wPlaying=true;$('#wPlay').textContent='Pause';renderW();playW()};
+$('#wPrev').onclick=()=>{stopSpeak();wi=Math.max(0,wi-1);renderW()};
+$('#wNext').onclick=()=>{stopSpeak();wi=Math.min(WALK[$('#wSel').value].s.length-1,wi+1);renderW()};
+$('#wSel').onchange=()=>{stopSpeak();wi=0;renderW()};
+const PLAY='<svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',DOC='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h9l4 4v14H6z M9 12h7 M9 16h7"/></svg>';
+$('#vids').innerHTML=VIDS.map(v=>`<a class="vlink" href="${v[2]}" target="_blank" rel="noopener"><span class="ic">${v[3]==='play'?PLAY:DOC}</span><span><b>${v[0]}</b><br><span class="small muted">${v[1]}</span></span></a>`).join('');
+$('#srcs').innerHTML=SRCS.map(s=>`<a class="vlink" href="${s[1]}" target="_blank" rel="noopener" style="grid-template-columns:minmax(0,1fr)"><b>${s[0]}</b><span class="small muted" style="overflow-wrap:anywhere">${s[1].replace('https://','')}</span></a>`).join('');
+
+/* router */
+const VIEWS=['roadmap','study','quiz','osce','cards','planner','watch'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'roadmap';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='cards'&&fCur<0)fNext();
+ if(v!=='watch'&&wPlaying)stopSpeak();
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* disclaimer, install, offline */
+const disc=$('#disc');
+try{if(!localStorage.getItem('onpharm-disc-1'))disc.classList.add('on')}catch(e){disc.classList.add('on')}
+$('#discOk').onclick=()=>{disc.classList.remove('on');try{localStorage.setItem('onpharm-disc-1','1')}catch(e){}};
+$('#aboutBtn').onclick=()=>disc.classList.add('on');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+renderRoad();renderStudy();renderStats();idleQuiz();renderOsce();renderPlan();renderW();route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "Ontario Pharmacist Path",
+  "short_name": "Pharmacist Path",
+  "description": "Free study companion for internationally educated pharmacists preparing for PEBC exams and Ontario licensure. Not affiliated with PEBC or OCP.",
+  "id": "./",
+  "start_url": "./#roadmap",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#00a86b",
+  "lang": "en-CA",
+  "categories": ["education", "medical"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Practice questions", "url": "./#quiz", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Flashcards", "url": "./#cards", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "OSCE cases", "url": "./#osce", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

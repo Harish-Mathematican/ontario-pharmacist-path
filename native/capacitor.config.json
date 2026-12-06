@@ -1,0 +1,7 @@
+{
+  "appId": "ca.REPLACE_ME.pharmacistpath",
+  "appName": "Pharmacist Path",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}
