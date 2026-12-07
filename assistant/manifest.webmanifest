@@ -1,0 +1,24 @@
+{
+  "name": "Ontario Pharmacy Assistant Path",
+  "short_name": "Assistant Path",
+  "description": "Free study companion for Ontario pharmacy assistant students: full course, practice tests, mock final exam, pharmacy math and drug names. Not affiliated with OCP, PEBC or any college.",
+  "id": "./",
+  "start_url": "./#path",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#2451c7",
+  "lang": "en-CA",
+  "categories": ["education", "medical"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Mock final exam", "url": "./#final", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Math lab", "url": "./#math", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Flashcards", "url": "./#cards", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
