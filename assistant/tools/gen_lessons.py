@@ -10,8 +10,8 @@ VOICE = 'af_heart'; SR = 24000
 GAP = 0.38; SLIDE_GAP = 0.9
 
 def load_units():
-    js = ''.join(open(os.path.join(APP, f)).read() for f in ['units1.js','units2.js','units3.js','units4.js'])
-    out = subprocess.run(['node','-e','global.window=global;eval(require("fs").readFileSync(0,"utf8"));process.stdout.write(JSON.stringify(UNITS))'],input=js,capture_output=True,text=True,check=True).stdout
+    js = ''.join(open(os.path.join(APP, f)).read() for f in ['units1.js','units2.js','units3.js','units4.js','units5.js'])
+    out = subprocess.run(['node','-e','global.window=global;global.CATS={};eval(require("fs").readFileSync(0,"utf8"));process.stdout.write(JSON.stringify(UNITS))'],input=js,capture_output=True,text=True,check=True).stdout
     return json.loads(out)
 
 SAY = [  # spoken forms (whole word, case-sensitive)

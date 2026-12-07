@@ -1,7 +1,7 @@
 /* Assistant app (served from /assistant/). Only touches caches named opa-*, so it never clears the pharmacist app's opp-* caches.
    Precaches the app shell; lesson audio is cached the first time it plays, and served with Range support so Safari can seek. */
-const VERSION='opa-v2.0.0';
-const CORE=['./','index.html','privacy.html','manifest.webmanifest','units1.js','units2.js','units3.js','units4.js','data.js','data2.js','q3.js','audio/lessons.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
+const VERSION='opa-v3.0.0';
+const CORE=['./','index.html','privacy.html','manifest.webmanifest','units1.js','units2.js','units3.js','units4.js','data.js','data2.js','units5.js','q3.js','q4.js','sim.js','audio/lessons.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
 const AUDIO='opa-audio-1';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('opa-')&&k!==VERSION&&k!==AUDIO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

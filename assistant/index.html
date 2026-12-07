@@ -153,6 +153,34 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 @media(max-width:900px){.road,.mods,.grid2{grid-template-columns:minmax(0,1fr)}.modnav{display:none}label.msel{display:grid}}
 @media(max-width:600px){.pockets{gap:9px}.pk span{display:none}.lab{display:none}.terms{grid-template-columns:minmax(0,1fr)}.terms dd{margin-bottom:8px}table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* calculator */
+.calcfab{position:fixed;right:16px;bottom:16px;z-index:8;display:none;background:var(--em);border-color:var(--em);color:var(--onem);border-radius:999px;box-shadow:0 6px 20px #0004}
+body.calc-ok .calcfab{display:inline-flex}
+.calcbox{position:fixed;right:16px;bottom:72px;z-index:8;width:min(300px,calc(100vw - 32px));background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:12px;box-shadow:0 10px 30px #0005;display:none}
+body.calc-ok .calcbox.on{display:block}
+.calcd{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:right;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.calcd #calcExp{min-height:1.4em;color:var(--muted);overflow-wrap:anywhere}.calcd #calcOut{font-size:28px;font-weight:800;overflow-wrap:anywhere;line-height:1.2}
+.calck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.calck button{justify-content:center;padding:6px;min-height:44px;border-color:var(--line);font-size:18px}
+.calck button.op{background:var(--panel)}.calck button.eq{background:var(--em);border-color:var(--em);color:var(--onem)}
+.calcnote{border-left:4px solid var(--em);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+/* practice dispensing board (generic, invented) */
+.sim{border:2px solid var(--ink);border-radius:16px;overflow:hidden;margin-top:16px;background:var(--bg);position:relative}
+.simbar{background:#22324f;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.simtabs{display:flex;gap:4px;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--line);padding:6px}
+.simtabs button{flex:none;border-color:transparent;min-height:40px;padding:6px 14px}
+.simtabs button.on{background:var(--ink);color:var(--bg)}
+.simbody{padding:16px;min-height:320px}
+.simflash{background:var(--pink);color:var(--pinkink);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.simt{font-size:14px}.simt tr.low td{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.simt button{min-height:34px;padding:4px 10px;font-size:13px}
+.simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.simplan{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;background:var(--panel)}
+.simsig{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.simmodal{border:3px solid var(--bad);border-radius:14px;padding:14px 18px;margin-bottom:14px;background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.simlog{font-size:13px;color:var(--muted);max-height:160px;overflow:auto;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+button.xs{min-height:24px;padding:0 6px;font-size:12px;border:none;background:transparent;color:inherit}
+.softcards .panel h3{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -161,7 +189,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
   <div class="lab" aria-label="Your label"><i>Goal</i><span>Pharmacy assistant, Ontario</span><i>Checked</i><span>7 Dec 2026</span></div>
 </div></header>
 <nav aria-label="Sections"><div class="wrap" id="tabs">
-  <a href="#path">My path</a><a href="#course">Course</a><a href="#lessons">Video lessons</a><a href="#quiz">Practice tests</a><a href="#final">Mock final exam</a><a href="#math">Math lab</a><a href="#labs">Lab skills</a><a href="#drugs">Drug names</a><a href="#cards">Flashcards</a><a href="#tech">Become a technician</a>
+  <a href="#path">My path</a><a href="#course">Course</a><a href="#lessons">Video lessons</a><a href="#quiz">Practice tests</a><a href="#final">Mock final exam</a><a href="#math">Math lab</a><a href="#labs">Lab skills</a><a href="#software">Pharmacy software</a><a href="#drugs">Drug names</a><a href="#cards">Flashcards</a><a href="#tech">Become a technician</a>
 </div></nav>
 <main class="wrap">
 
@@ -188,7 +216,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 
 <section class="view" id="v-course">
   <h1>The full course</h1>
-  <p class="muted">24 units that cover what Ontario pharmacy assistant programs teach and test. Each unit has learning goals, a full lesson, real pharmacy situations, common mistakes, an exam tip and key terms. Watch the narrated video lesson, read the unit, then practise its questions.</p>
+  <p class="muted">33 units that cover what Ontario pharmacy assistant programs teach and test. Each unit has learning goals, a full lesson, real pharmacy situations, common mistakes, an exam tip and key terms. Units 28 to 33 teach pharmacy software, with a hands-on practice board. Watch the narrated video lesson, read the unit, then practise its questions.</p>
   <div class="panel row" style="margin-bottom:18px;justify-content:space-between"><b id="courseN"></b><input type="search" id="modFind" placeholder="Search the course, e.g. levigation" aria-label="Search the course" style="flex:1;max-width:420px"></div>
   <div id="findRes"></div>
   <label class="f msel" style="margin-bottom:14px">Unit<select id="modSel"></select></label>
@@ -197,7 +225,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 
 <section class="view" id="v-lessons">
   <h1>Video lessons</h1>
-  <p class="muted">Narrated lessons for all 24 units, with a recorded voice, animated slides and captions. Press Play. On a phone the sound keeps playing if you switch screens. If you hear nothing, check that your phone is not on silent mode.</p>
+  <p class="muted">Narrated lessons for all 33 units, with a recorded voice, animated slides and captions. Press Play. On a phone the sound keeps playing if you switch screens. If you hear nothing, check that your phone is not on silent mode.</p>
   <div class="row" style="margin-bottom:12px"><label class="f">Unit<select id="lSel"></select></label><label class="f">Speed<select id="lRate"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option></select></label><label class="f">Captions<select id="lCap"><option value="1">On</option><option value="0">Off</option></select></label></div>
   <div class="stage" id="stage"><div class="side"><div><div class="un" id="lUn"></div><h2 id="lUt"></h2></div><div class="sn" id="lSn"></div></div><div class="main"><h3 id="lH"></h3><div id="lLines"></div></div></div>
   <div class="cap" id="lCapT" aria-live="polite"></div>
@@ -216,9 +244,24 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
   <div class="panel"><h3>Checklist</h3><div class="chk" id="labChk"></div><div class="row" style="margin-top:12px;justify-content:space-between"><b id="labScore"></b><button id="labReset" class="small">Clear</button></div></div></div>
 </section>
 
+<section class="view" id="v-software">
+  <h1>Pharmacy software</h1>
+  <p class="muted">Every Ontario pharmacy runs on dispensing software, and assistants use it all day: patient profiles, entering prescriptions, billing drug plans, printing labels, refills and ordering stock. Learn it in six lessons, then practise on the board below until you can finish every task.</p>
+  <div class="facts" style="margin:0 0 22px">
+    <div class="fact"><b>Kroll, Fillware, PharmaClik Rx, Propel Rx</b>Systems commonly seen in Ontario pharmacies. Some colleges train on one of them, and some job ads ask for experience with one.</div>
+    <div class="fact"><b>Same workflow</b>Screens differ, but every system follows the same steps: profile, Rx entry, claim, label, fill, check, pick-up. Learn the steps and you can learn any screen fast.</div>
+    <div class="fact"><b>Practice only</b>The board below is a generic trainer with invented patients, plans, prices and codes. It does not copy any company's screens.</div>
+  </div>
+  <h2>The six software lessons</h2>
+  <div class="grid3 softcards" id="softCards" style="margin-bottom:26px"></div>
+  <h2>How to use the practice board</h2>
+  <ol class="k" style="margin-bottom:18px"><li>Pick a practice task. Each one is a real job an assistant does, such as a new patient, a refill that's too soon or a rejected claim.</li><li>Work in the board the way you would at the counter: find or add the patient, enter the prescription, answer any alerts, send it through the workflow.</li><li>Press <b>Check my work</b>. You get a pass or a hint on what to fix.</li><li>Use <b>Start over</b> any time to reset the patients and stock. Your work saves on this device.</li></ol>
+  <div id="simHost"></div>
+</section>
+
 <section class="view" id="v-quiz">
   <h1>Practice tests</h1>
-  <p class="muted">Over 260 original questions written for this app, grouped like the courses in Ontario programs, plus endless generated math and sig translation questions. Answer options are shuffled every time. Practice mode explains every answer. Unit test mode is timed and marked at the end, like a class test.</p>
+  <p class="muted">Over 300 original questions written for this app, grouped like the courses in Ontario programs, plus endless generated math and sig translation questions. Answer options are shuffled every time. Practice mode explains every answer. Unit test mode is timed and marked at the end, like a class test.</p>
   <div class="row" style="margin-bottom:18px">
     <label class="f">Topic<select id="qCat"></select></label>
     <label class="f">Mode<select id="qMode"><option value="practice">Practice, instant feedback</option><option value="test">Unit test, 20 questions, 30 min</option><option value="missed">Only questions I missed</option></select></label>
@@ -229,14 +272,15 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 
 <section class="view" id="v-final">
   <h1>Mock final exam</h1>
-  <p class="muted">A full-length practice final: 62 questions across every topic, including 10 calculations and 2 sig translations, in 90 minutes. Answer options are shuffled, and every attempt draws a new mix. You can move between questions and change answers before you submit. Results show your score by topic and every answer you missed.</p>
+  <p class="muted">A full-length practice final: 62 questions across every topic, including 10 calculations, 2 sig translations and pharmacy software, in 90 minutes. Choose in the settings whether the calculator is allowed, to match your school. Answer options are shuffled, and every attempt draws a new mix. You can move between questions and change answers before you submit. Results show your score by topic and every answer you missed.</p>
   <div id="fArea"></div>
 </section>
 
 <section class="view" id="v-math">
   <h1>Math lab</h1>
   <p class="muted">Endless pharmacy calculations with worked solutions. Many programs set a high pass mark on math, so practise until you get them right every time. Type a number only; round as the question says.</p>
-  <div class="row" style="margin-bottom:18px"><label class="f">Problem type<select id="mType"></select></label><label class="f">Mode<select id="mMode"><option value="drill">Drill, one at a time</option><option value="test">Math test, 20 questions, 40 min</option></select></label><button class="pri" id="mStart" style="align-self:end">Start</button></div>
+  <div class="calcnote small"><b>Can you use a calculator?</b> It depends on the test. The PEBC pharmacy technician exams give you an on-screen scientific calculator. College and career college tests vary: many allow a basic, non-programmable calculator (no phones), and some math quizzes are done by hand. Check your course outline. Set "Calculator" to match your test. When it is allowed, a <b>Calculator</b> button appears at the bottom right. Practise both ways, and always estimate first.</div>
+  <div class="row" style="margin-bottom:18px"><label class="f">Problem type<select id="mType"></select></label><label class="f">Calculator<select id="mCalc"><option value="1">Allowed</option><option value="0">Not allowed</option></select></label><label class="f">Mode<select id="mMode"><option value="drill">Drill, one at a time</option><option value="test">Math test, 20 questions, 40 min</option></select></label><button class="pri" id="mStart" style="align-self:end">Start</button></div>
   <div class="grid2"><div id="mArea"></div><div class="panel"><h3>Formulas</h3><ul class="k small"><li>Quantity = dose x times per day x days</li><li>Days supply = quantity / daily dose</li><li>mL = dose (mg) / concentration (mg per mL)</li><li>1 g = 1000 mg; 1 mg = 1000 mcg; 1 L = 1000 mL</li><li>1 kg = 2.2 lb; 1 tsp = 5 mL; 1 tbsp = 15 mL</li><li>% w/w = g per 100 g; % w/v = g per 100 mL</li><li>C1 x V1 = C2 x V2 (dilution)</li><li>U-100 insulin = 100 units per mL</li><li>Price = cost x (1 + markup) + dispensing fee</li><li>Margin % = (price - cost) / price x 100</li></ul><p class="small muted" id="mScore"></p></div></div>
 </section>
 
@@ -276,11 +320,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 </main>
 <footer><div class="wrap">
   <div class="panel sister"><div><b>Also from us: Ontario Pharmacist Path</b><div class="small">For internationally trained pharmacists working toward an Ontario licence.</div></div><a class="btn" href="../">Open Pharmacist Path</a></div>
-  <p style="margin-top:18px"><b>Independent study aid.</b> Ontario Pharmacy Assistant Path is not affiliated with, endorsed by, or connected to the Ontario College of Pharmacists (OCP), the Pharmacy Examining Board of Canada (PEBC), NAPRA, CCAPP or any college. Questions and summaries are original and simplified; they are not taken from any school's exams and do not guarantee a result. Follow your own program's syllabus, your instructors and pharmacy policies. Not medical advice.</p><p><b>Privacy.</b> No accounts, ads or tracking. Your progress stays only on this device. Facts last checked 7 December 2026. <a href="privacy.html">Privacy policy</a></p><p><button id="aboutBtn" class="small">About and disclaimer</button> <span class="small">Version 2.0</span></p></div></footer>
+  <p style="margin-top:18px"><b>Independent study aid.</b> Ontario Pharmacy Assistant Path is not affiliated with, endorsed by, or connected to the Ontario College of Pharmacists (OCP), the Pharmacy Examining Board of Canada (PEBC), NAPRA, CCAPP or any college. Questions and summaries are original and simplified; they are not taken from any school's exams and do not guarantee a result. Follow your own program's syllabus, your instructors and pharmacy policies. Not medical advice.</p><p><b>Privacy.</b> No accounts, ads or tracking. Your progress stays only on this device. Facts last checked 7 December 2026. <a href="privacy.html">Privacy policy</a></p><p><button id="aboutBtn" class="small">About and disclaimer</button> <span class="small">Version 3.0</span></p></div></footer>
 <div class="modal" id="disc" role="dialog" aria-modal="true" aria-labelledby="discT"><div><h2 id="discT">Before you start</h2><p>Ontario Pharmacy Assistant Path is a free, independent study companion for pharmacy assistant students and new assistants.</p><ul class="k"><li>It is <b>not affiliated with or endorsed by OCP, PEBC, NAPRA, CCAPP or any college</b>.</li><li>All questions are original. They are not real exam questions, and using this app does not guarantee a pass.</li><li>Your program's syllabus and your instructors come first. Laws, fees and programs change: confirm with <a href="https://ocpinfo.com" target="_blank" rel="noopener">ocpinfo.com</a> and your school.</li><li>Drug information is simplified for study and is not medical advice.</li><li>No accounts or tracking. Your progress is saved only on this device.</li></ul><button class="pri" id="discOk">I understand</button></div></div>
 <div class="speak" id="speak" role="status"><span id="speakT">Reading aloud…</span><button id="speakStop">Stop</button></div>
 
-<script src="units1.js"></script><script src="units2.js"></script><script src="units3.js"></script><script src="units4.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="q3.js"></script><script src="audio/lessons.js"></script>
+<script src="units1.js"></script><script src="units2.js"></script><script src="units3.js"></script><script src="units4.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="units5.js"></script><script src="q3.js"></script><script src="q4.js"></script><script src="sim.js"></script><script src="audio/lessons.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -288,7 +332,7 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
-const VIEWS=['path','course','lessons','quiz','final','math','labs','drugs','cards','tech'];
+const VIEWS=['path','course','lessons','quiz','final','math','labs','software','drugs','cards','tech'];
 const MOD=UNITS;const MODCAT={};UNITS.forEach(u=>MODCAT[u.id]=u.cat);
 const LES=window.LESSONS||{};
 QS.forEach((q,i)=>q.id='q'+i);
@@ -298,7 +342,7 @@ const clock=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%
 
 /* state */
 const KEY='pharmasst-v1';
-let S={done:{},sel:0,mod:0,mdone:{},q:{},box:{},tech:{},finals:[],math:{r:0,n:0},drug:{r:0,n:0},les:{},lab:{}};
+let S={done:{},sel:0,mod:0,mdone:{},q:{},box:{},tech:{},finals:[],math:{r:0,n:0},drug:{r:0,n:0},les:{},lab:{},calcM:'1',calcF:'1'};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 ['les','lab'].forEach(k=>{if(!S[k])S[k]={}});if(S.mod>=UNITS.length)S.mod=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -373,7 +417,7 @@ function renderDash(){
 }
 
 /* ---------- course ---------- */
-function renderCourse(){
+function renderCourse(){if(window.CALCUI&&location.hash==='#course')setTimeout(calcVis);
  $('#courseN').textContent=`${MOD.filter(m=>S.mdone[m.id]).length} of ${MOD.length} units done`;
  $('#modNav').innerHTML=MOD.map((m,i)=>`<button data-m="${i}" class="${i===S.mod?'on':''} ${S.mdone[m.id]?'dn':''}">${i+1}. ${esc(m.t)}</button>`).join('');
  $('#modSel').innerHTML=MOD.map((m,i)=>`<option value="${i}" ${i===S.mod?'selected':''}>${i+1}. ${esc(m.t)}${S.mdone[m.id]?' ✓':''}</option>`).join('');
@@ -386,10 +430,11 @@ function renderCourse(){
  ${m.mist&&m.mist.length?`<h3 style="margin-top:18px">Common mistakes</h3><ul class="k">${m.mist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <div class="pinkb" style="margin:16px 0"><b>Exam tip.</b> ${esc(m.tip)}</div>
  <h3>Key terms</h3><dl class="terms">${m.k.map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>
- <div class="row" style="margin-top:20px"><button class="pri" id="mPrac">${isM?'Open the Math lab':`Practise ${esc(CATS[m.cat])} (${nq} questions)`}</button>${S.mod>0?'<button id="mPrev">Previous unit</button>':''}${S.mod<MOD.length-1?'<button id="mNext">Next unit</button>':''}</div>`;
+ <div class="row" style="margin-top:20px"><button class="pri" id="mPrac">${isM?'Open the Math lab':`Practise ${esc(CATS[m.cat])} (${nq} questions)`}</button>${m.cat==='soft'?'<a class="btn" href="#software">Open the practice board</a>':''}${S.mod>0?'<button id="mPrev">Previous unit</button>':''}${S.mod<MOD.length-1?'<button id="mNext">Next unit</button>':''}</div>`;
 }
 $('#modNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mod=+b.dataset.m;save();renderCourse();$('#modBody').scrollIntoView({block:'start'})});
 $('#modSel').onchange=e=>{S.mod=+e.target.value;save();renderCourse()};
+$('#qCat').addEventListener('change',()=>calcVis());
 function practise(m){if(m.cat==='math'){$('#mType').value=m.id==='bmath'?'price':'all';location.hash='math'}else{$('#qCat').value=m.cat;$('#qMode').value='practice';location.hash='quiz';startQuiz()}}
 $('#modBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=MOD[S.mod];
  if(b.id==='mWatch'){openLesson(S.mod,true);location.hash='lessons'}
@@ -551,9 +596,9 @@ function idleQuiz(){$('#qArea').innerHTML=`<div class="qcard"><h3>Choose a topic
 /* ---------- mock final ---------- */
 let F=null;
 function finalIdle(){const last=S.finals.slice(-5).reverse();
- $('#fArea').innerHTML=`<div class="grid2"><div class="panel"><h3>Exam settings</h3><div class="row" style="align-items:end"><label class="f">Pass mark<select id="fPass"><option>60</option><option selected>70</option><option>80</option></select></label><button class="pri" id="fGo">Start the mock final</button></div><p class="small muted" style="margin-top:10px">Check your own syllabus for the real pass mark. Most college courses need at least 60% to 70%, and some math courses need more.</p></div><div class="panel"><h3>Your past attempts</h3>${last.length?`<table><thead><tr><th>Date</th><th>Score</th><th>Result</th></tr></thead><tbody>${last.map(f=>`<tr><td>${f.d}</td><td>${f.pct}%</td><td class="${f.pct>=f.pass?'pass':'fail'}">${f.pct>=f.pass?'Pass':'Not yet'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No attempts yet.</p>'}</div></div>`}
+ $('#fArea').innerHTML=`<div class="grid2"><div class="panel"><h3>Exam settings</h3><div class="row" style="align-items:end"><label class="f">Calculator<select id="fCalc"><option value="1">Allowed</option><option value="0" ${S.calcF==='0'?'selected':''}>Not allowed</option></select></label><label class="f">Pass mark<select id="fPass"><option>60</option><option selected>70</option><option>80</option></select></label><button class="pri" id="fGo">Start the mock final</button></div><p class="small muted" style="margin-top:10px">Check your own syllabus for the real pass mark. Most college courses need at least 60% to 70%, and some math courses need more.</p></div><div class="panel"><h3>Your past attempts</h3>${last.length?`<table><thead><tr><th>Date</th><th>Score</th><th>Result</th></tr></thead><tbody>${last.map(f=>`<tr><td>${f.d}</td><td>${f.pct}%</td><td class="${f.pct>=f.pass?'pass':'fail'}">${f.pct>=f.pass?'Pass':'Not yet'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No attempts yet.</p>'}</div></div>`}
 function buildFinal(){
- const per={law:7,term:4,ap:4,drugs:8,otc:4,disp:7,cmp:4,ins:5,safe:4,comm:3};let list=[];
+ const per={law:6,term:4,ap:4,drugs:8,otc:4,disp:6,cmp:3,ins:5,safe:4,comm:3,soft:3};let list=[];
  Object.entries(per).forEach(([c,n])=>list=list.concat(shuf(QS.filter(q=>q.c===c)).slice(0,n).map(prep)));
  list=list.concat(Array.from({length:10},mathAsMCQ),Array.from({length:2},genSig));return shuf(list)}
 function startFinal(){F={list:buildFinal(),ans:[],i:0,pass:+$('#fPass').value,t0:Date.now(),end:Date.now()+90*60e3};F.timer=setInterval(()=>{const el=$('#fTime');if(el)el.textContent=clock(F.end-Date.now());if(F.end-Date.now()<=0)submitFinal()},1000);showF()}
@@ -638,6 +683,7 @@ const DECKS={
  brand:{n:'Brand and generic names',c:DRUGS.filter(d=>d[1][0]!=='(').map(d=>[d[1],d[0]+': '+d[2]+'. Used for '+d[3].toLowerCase()+'.'])},
  cls:{n:'Drug name endings',c:[['-olol','Beta blocker (metoprolol)'],['-pril','ACE inhibitor (ramipril)'],['-sartan','ARB (losartan)'],['-statin','Cholesterol (atorvastatin)'],['-prazole','Proton pump inhibitor (pantoprazole)'],['-cillin','Penicillin antibiotic (amoxicillin)'],['-floxacin','Quinolone antibiotic (ciprofloxacin)'],['-gliptin','DPP-4 inhibitor, diabetes (sitagliptin)'],['-gliflozin','SGLT2 inhibitor, diabetes (empagliflozin)'],['-azepam','Benzodiazepine (lorazepam)'],['-dipine','Calcium channel blocker (amlodipine)'],['-tidine','H2 blocker, stomach acid (famotidine)'],['-mycin','Antibiotic (azithromycin)'],['-sone / -olone','Corticosteroid (prednisone)'],['-triptan','Migraine (sumatriptan)'],['-dronate','Bisphosphonate, bones (alendronate)']]},
  terms:{n:'Key terms from the course',c:MOD.flatMap(m=>m.k)},
+ soft:{n:'Pharmacy software terms',c:MOD.filter(m=>m.cat==='soft').flatMap(m=>m.k)},
  ap:{n:'Medical word parts',c:[['cardio','Heart'],['hepato / hepatic','Liver'],['nephro / renal','Kidney'],['gastro','Stomach'],['derm','Skin'],['neuro','Nerve'],['pulmo / pneumo','Lungs'],['oste / osteo','Bone'],['arthr','Joint'],['hem / emia','Blood'],['glyc','Sugar'],['hyper-','Above normal'],['hypo-','Below normal'],['tachy-','Fast'],['brady-','Slow'],['-itis','Inflammation'],['-algia','Pain'],['-ectomy','Surgical removal'],['-ology','Study of'],['anti-','Against'],['poly-','Many'],['dys-','Difficult or abnormal']]},
  nums:{n:'Numbers to remember',c:[['ODB age for seniors','65 and older'],['OHIP+ age','24 and under, without a private plan'],['Fridge temperature','2 to 8 degrees C'],['Report narcotic loss or theft','Within 10 days of discovery (pharmacy to Health Canada)'],['Patient records kept','At least 10 years from last service, or 10 years after age 18, whichever is longer'],['Controlled substance transfer limit','Within 2 years of the date received'],['DIN length','8 digits'],['Ontario HST','13% (prescriptions are tax-free)'],['SDS sections','16'],['Hand rub time','At least 15 seconds'],['BUD, aqueous oral compound','14 days refrigerated'],['BUD, aqueous topical compound','30 days'],['Patient identifiers','At least 2'],['U-100 insulin','100 units per mL; a 3 mL pen = 300 units'],['Drops per mL (typical)','About 20']]}
 };
@@ -659,12 +705,27 @@ document.addEventListener('keydown',e=>{if(location.hash!=='#cards'||/INPUT|SELE
 function renderTech(){$('#techList').innerHTML=TECH.map((s,i)=>`<li class="${S.tech[i]?'done':''}"><div><h3>${esc(s.t)}</h3><ul class="k small">${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row">${s.l?`<a href="${s.l[1]}" target="_blank" rel="noopener" class="small">${esc(s.l[0])}</a>`:''}<button class="small" data-t="${i}">${S.tech[i]?'Done ✓ (undo)':'Mark done'}</button><button class="small" data-ts="${i}">Listen</button></div></div></li>`).join('')}
 $('#techList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t!=null){S.tech[b.dataset.t]=!S.tech[b.dataset.t];save();renderTech()}else{const s=TECH[+b.dataset.ts];speak(s.t+'. '+s.b.join(' '))}});
 
+/* ---------- software ---------- */
+function renderSoft(){$('#softCards').innerHTML=MOD.map((m,i)=>[m,i]).filter(([m])=>m.cat==='soft').map(([m,i])=>`<div class="panel"><span class="tag g">Unit ${i+1}${S.mdone[m.id]?' ✓':''}</span><h3 style="margin-top:8px">${esc(m.t.replace(/^Software \d: /,''))}</h3><p class="small muted">${esc(m.i)}</p><div class="row"><button class="pri small" data-sw="${i}">▶ Watch${LES[m.id]?` (${Math.round(LES[m.id].dur/60)} min)`:''}</button><button class="small" data-sr="${i}">Read</button></div></div>`).join('')}
+$('#softCards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sw!=null){openLesson(+b.dataset.sw,true);location.hash='lessons'}else if(b.dataset.sr!=null){S.mod=+b.dataset.sr;save();renderCourse();location.hash='course'}});
+$('#mCalc').value=S.calcM;$('#mCalc').onchange=e=>{S.calcM=e.target.value;save();calcVis()};
+document.addEventListener('change',e=>{if(e.target.id==='fCalc'){S.calcF=e.target.value;save();calcVis()}});
+function calcVis(){const v=location.hash.slice(1);const m=MOD[S.mod];let on=false;
+ if(v==='math')on=S.calcM==='1';
+ else if(v==='final')on=S.calcF==='1';
+ else if(v==='quiz')on=['math','all'].includes($('#qCat').value);
+ else if(v==='course')on=m&&m.cat==='math';
+ else if(v==='software')on=true;
+ CALCUI.show(on)}
+
 /* ---------- routing ---------- */
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'path';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='cards'&&fCur<0)fNext();
  if(v==='lessons'&&!L.d)openLesson(L.u,false);
+ if(v==='software'&&!SIM.on){SIM.init();SIM.on=1}
+ calcVis();
 }
 window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
@@ -674,7 +735,7 @@ try{if(!localStorage.getItem('pharmasst-disc-1'))disc.classList.add('on')}catch(
 $('#discOk').onclick=()=>{disc.classList.remove('on');try{localStorage.setItem('pharmasst-disc-1','1')}catch(e){}};
 $('#aboutBtn').onclick=()=>disc.classList.add('on');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-renderPath();renderCourse();renderLab();renderStats();idleQuiz();finalIdle();mathIdle();renderDrugs();dScore();renderTech();route();
+CALCUI.build();renderPath();renderSoft();renderCourse();renderLab();renderStats();idleQuiz();finalIdle();mathIdle();renderDrugs();dScore();renderTech();route();
 }
 </script>
 </body>
