@@ -1,0 +1,7 @@
+{
+  "appId": "ca.REPLACE_ME.assistantpath",
+  "appName": "Assistant Path",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

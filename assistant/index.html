@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2451c7">
+<meta name="description" content="Free study companion for Ontario pharmacy assistant students: full course, practice tests, mock final exam, pharmacy math, drug names and the path to becoming a pharmacy technician.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Assistant Path">
+<title>Ontario Pharmacy Assistant Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Sister app to Ontario Pharmacist Path: same type, layout and blister-card idea, cobalt label band and pale yellow blocks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#060d1f);--ink:light-dark(#0b0f17,#e8eefc);--muted:light-dark(#4a5468,#a9b6d3);--em:light-dark(#2451c7,#5b85f0);--emd:light-dark(#1a3c99,#a9c1ff);--onem:#ffffff;--pink:light-dark(#fff0c2,#3a2f10);--pinkink:light-dark(#5a4300,#ffe7a3);--panel:light-dark(#f3f6fc,#0d1830);--line:light-dark(#d5ddef,#203054);--foil:light-dark(#e9edf4,#111c33);--bad:light-dark(#c62839,#ff8a96);--good:light-dark(#00804f,#5be0a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--emd)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--em);color:var(--onem);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}
+.brand{display:flex;gap:14px;align-items:center}
+.rx{font-weight:800;font-size:30px;border:3px solid var(--onem);border-radius:10px;padding:0 10px;line-height:1.3}
+.brand b{display:block;font-size:20px;font-weight:800}
+.brand span{font-size:14px;opacity:.92}
+.lab{background:#fff;color:#0b0f17;border-radius:8px;padding:8px 14px;font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 12px}
+.lab i{font-style:normal;color:#4a5468}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+main{padding-block:28px 60px}
+.view{display:none}.view.on{display:block}
+button,.btn{font:inherit;font-weight:600;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.pri,.btn.pri{background:var(--em);border-color:var(--em);color:var(--onem)}
+button:hover{filter:brightness(1.05)}
+button:disabled{opacity:.45;cursor:default}
+.opt:disabled{opacity:1;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=number],input[type=search],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+label.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.pinkb{background:var(--pink);color:var(--pinkink);border-radius:14px;padding:18px 20px}
+.pinkb a{color:inherit}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pink);color:var(--pinkink);white-space:nowrap}
+.tag.g{background:color-mix(in srgb,var(--em) 18%,transparent);color:var(--emd)}
+ul.k{padding-left:1.1em;margin:0 0 1em}ul.k li{margin:.4em 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+/* path blister */
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.blister{background:var(--foil);border-radius:22px;padding:22px;border:1px solid var(--line)}
+.blister .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pk{aspect-ratio:1/1;border-radius:50%/44%;border:2px solid var(--line);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bg) 85%,transparent),var(--panel));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;line-height:1.15;font-size:13px}
+.pk b{font-size:24px}
+.pk.sel{border-color:var(--ink);border-width:3px}
+.pk.done{background:var(--em);color:var(--onem);border-color:var(--em)}
+.meter{height:10px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--em);transition:width .3s}
+.label{border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.label .lh{background:var(--em);color:var(--onem);padding:10px 18px;display:flex;justify-content:space-between;gap:8px}
+.label .lb{padding:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:28px}
+.fact{background:var(--pink);color:var(--pinkink);border-radius:14px;padding:16px}
+.fact b{display:block;font-size:24px;font-weight:800;line-height:1.1;margin-bottom:4px}
+/* course */
+.mods{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.modnav{display:grid;gap:6px;align-content:start;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+label.msel{display:none}
+.modnav button{justify-content:space-between;border-color:var(--line);text-align:left;line-height:1.25;padding:10px 14px;flex:none}
+.modnav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modnav button.dn::after{content:"✓";color:var(--good);font-weight:800}
+.modnav button.on.dn::after{color:inherit}
+.terms{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 14px;margin:0}
+.terms dt{font-weight:700}.terms dd{margin:0}
+/* quiz */
+.qcard{border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--bg)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{justify-content:flex-start;text-align:left;border-color:var(--line);width:100%;padding:12px 14px}
+.opt.right{background:color-mix(in srgb,var(--good) 18%,var(--bg));border-color:var(--good)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-color:var(--bad)}
+.opt.pick{border-color:var(--em);border-width:3px}
+.expl{border-left:4px solid var(--em);padding:10px 14px;background:var(--panel);border-radius:0 10px 10px 0}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:var(--bg);border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.bar .t i{display:block;height:100%;background:var(--em)}
+.timer{font-size:clamp(30px,5vw,44px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.pass{color:var(--good)}.fail{color:var(--bad)}
+.qdots{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.qdots button{min-height:30px;min-width:34px;padding:2px 6px;font-size:13px;border-color:var(--line)}
+.qdots button.a{background:color-mix(in srgb,var(--em) 22%,var(--bg))}
+.qdots button.c{border-color:var(--ink);border-width:2px}
+/* flashcards */
+.fc{perspective:1200px;max-width:640px;margin:0 auto}
+.fci{position:relative;min-height:260px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fside{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(20px,2.8vw,28px);font-weight:700;border:2px solid var(--ink)}
+.ffront{background:var(--bg)}
+.fback{background:var(--em);color:var(--onem);transform:rotateY(180deg);font-size:19px;font-weight:500}
+.boxes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+/* tech steps */
+.steplist{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+.steplist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);counter-increment:s}
+.steplist li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--foil);display:grid;place-items:center;font-weight:800;font-size:20px}
+.steplist li.done::before{content:"✓";background:var(--em);color:var(--onem)}
+.speak{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:9;box-shadow:0 6px 20px #0004;max-width:calc(100vw - 32px)}
+.speak.on{display:flex}
+.speak button{background:var(--em);border-color:var(--em);color:var(--onem);min-height:38px;padding:6px 14px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.on{display:flex}.modal>div{background:var(--bg);color:var(--ink);border-radius:18px;max-width:560px;width:100%;padding:24px;max-height:90vh;overflow:auto;border:2px solid var(--ink)}
+/* lessons */
+.stage{background:var(--ink);color:var(--bg);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);min-height:420px}
+.stage .side{background:var(--em);color:var(--onem);padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.stage .side .un{font-size:14px;opacity:.9}.stage .side h2{color:inherit;font-size:clamp(22px,2.6vw,30px)}
+.stage .side .sn{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;opacity:.95;font-variant-numeric:tabular-nums}
+.stage .main{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:10px}
+.stage .main h3{font-size:clamp(22px,2.6vw,30px);color:inherit;margin-bottom:6px}
+.ln{margin:0;padding:8px 12px;border-radius:10px;font-size:clamp(16px,1.6vw,19px);opacity:.35;transition:opacity .4s,background .4s,transform .4s;transform:translateY(4px)}
+.ln.seen{opacity:.75;transform:none}.ln.now{opacity:1;background:color-mix(in srgb,var(--em) 35%,transparent);transform:none}
+.cap{background:#000c;color:#fff;border-radius:10px;padding:10px 14px;font-size:18px;min-height:2.2em;text-align:center;margin-top:12px}
+.lbar{height:8px;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid var(--line);cursor:pointer;margin:12px 0}
+.lbar i{display:block;height:100%;background:var(--em)}
+.slist{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.slist button{min-height:34px;padding:4px 10px;font-size:13px;border-color:var(--line)}
+.slist button.on{background:var(--ink);color:var(--bg)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--em);flex:none}
+.obj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.lsec{margin:22px 0}.lsec p{margin:.45em 0}
+.scn{border:2px solid var(--em);border-radius:14px;padding:14px 18px;margin:10px 0}
+@media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}.stage .side{flex-direction:row;align-items:center}.stage .side .sn{font-size:30px;flex:none}.stage .side h2{font-size:20px}.stage{min-height:0}}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--muted)}
+.sister{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
+@media(max-width:900px){.road,.mods,.grid2{grid-template-columns:minmax(0,1fr)}.modnav{display:none}label.msel{display:grid}}
+@media(max-width:600px){.pockets{gap:9px}.pk span{display:none}.lab{display:none}.terms{grid-template-columns:minmax(0,1fr)}.terms dd{margin-bottom:8px}table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* calculator */
+.calcfab{position:fixed;right:16px;bottom:16px;z-index:8;display:none;background:var(--em);border-color:var(--em);color:var(--onem);border-radius:999px;box-shadow:0 6px 20px #0004}
+body.calc-ok .calcfab{display:inline-flex}
+.calcbox{position:fixed;right:16px;bottom:72px;z-index:8;width:min(300px,calc(100vw - 32px));background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:12px;box-shadow:0 10px 30px #0005;display:none}
+body.calc-ok .calcbox.on{display:block}
+.calcd{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:right;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.calcd #calcExp{min-height:1.4em;color:var(--muted);overflow-wrap:anywhere}.calcd #calcOut{font-size:28px;font-weight:800;overflow-wrap:anywhere;line-height:1.2}
+.calck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.calck button{justify-content:center;padding:6px;min-height:44px;border-color:var(--line);font-size:18px}
+.calck button.op{background:var(--panel)}.calck button.eq{background:var(--em);border-color:var(--em);color:var(--onem)}
+.calcnote{border-left:4px solid var(--em);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+/* practice dispensing board (generic, invented) */
+.sim{border:2px solid var(--ink);border-radius:16px;overflow:hidden;margin-top:16px;background:var(--bg);position:relative}
+.simbar{background:#22324f;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.simtabs{display:flex;gap:4px;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--line);padding:6px}
+.simtabs button{flex:none;border-color:transparent;min-height:40px;padding:6px 14px}
+.simtabs button.on{background:var(--ink);color:var(--bg)}
+.simbody{padding:16px;min-height:320px}
+.simflash{background:var(--pink);color:var(--pinkink);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.simt{font-size:14px}.simt tr.low td{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.simt button{min-height:34px;padding:4px 10px;font-size:13px}
+.simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.simplan{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;background:var(--panel)}
+.simsig{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.simmodal{border:3px solid var(--bad);border-radius:14px;padding:14px 18px;margin-bottom:14px;background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.simlog{font-size:13px;color:var(--muted);max-height:160px;overflow:auto;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+button.xs{min-height:24px;padding:0 6px;font-size:12px;border:none;background:transparent;color:inherit}
+.softcards .panel h3{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="rx" aria-hidden="true">Rx</div><div><b>Ontario Pharmacy Assistant Path</b><span>Pass your pharmacy assistant program, then grow</span></div></div>
+  <div class="lab" aria-label="Your label"><i>Goal</i><span>Pharmacy assistant, Ontario</span><i>Checked</i><span>7 Dec 2026</span></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap" id="tabs">
+  <a href="#path">My path</a><a href="#course">Course</a><a href="#lessons">Video lessons</a><a href="#quiz">Practice tests</a><a href="#final">Mock final exam</a><a href="#math">Math lab</a><a href="#labs">Lab skills</a><a href="#software">Pharmacy software</a><a href="#drugs">Drug names</a><a href="#cards">Flashcards</a><a href="#tech">Become a technician</a>
+</div></nav>
+<main class="wrap">
+
+<section class="view" id="v-path">
+  <h1>Your path to working as a pharmacy assistant</h1>
+  <p class="muted">Tap a pocket to see what to do, then pop it when it's done. Your progress stays on this device.</p>
+  <div class="road">
+    <div class="blister">
+      <div class="top"><div><div class="big" id="doneN">0 of 6</div><div class="muted small">steps done</div></div><div class="small muted" id="nextUp"></div></div>
+      <div class="pockets" id="pockets"></div>
+      <div class="meter"><i id="meter" style="width:0"></i></div>
+    </div>
+    <div class="label" id="stepLabel"></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Not regulated</b>Ontario has no licence or provincial exam for assistants. Your program's tests and placement are what you need to pass.</div>
+    <div class="fact"><b>About 1 year</b>College certificates run two terms (about 30 weeks) plus a work placement. Career colleges run 32 to 40 weeks.</div>
+    <div class="fact"><b>Always supervised</b>Assistants support the pharmacist and technician. Clinical questions and final checks are theirs.</div>
+    <div class="fact"><b>Next step</b>Many assistants go on to become regulated pharmacy technicians.</div>
+  </div>
+  <h2 style="margin-top:36px">Your study progress</h2>
+  <div class="grid3" id="dash"></div>
+</section>
+
+<section class="view" id="v-course">
+  <h1>The full course</h1>
+  <p class="muted">33 units that cover what Ontario pharmacy assistant programs teach and test. Each unit has learning goals, a full lesson, real pharmacy situations, common mistakes, an exam tip and key terms. Units 28 to 33 teach pharmacy software, with a hands-on practice board. Watch the narrated video lesson, read the unit, then practise its questions.</p>
+  <div class="panel row" style="margin-bottom:18px;justify-content:space-between"><b id="courseN"></b><input type="search" id="modFind" placeholder="Search the course, e.g. levigation" aria-label="Search the course" style="flex:1;max-width:420px"></div>
+  <div id="findRes"></div>
+  <label class="f msel" style="margin-bottom:14px">Unit<select id="modSel"></select></label>
+  <div class="mods"><div class="modnav" id="modNav"></div><div id="modBody"></div></div>
+</section>
+
+<section class="view" id="v-lessons">
+  <h1>Video lessons</h1>
+  <p class="muted">Narrated lessons for all 33 units, with a recorded voice, animated slides and captions. Press Play. On a phone the sound keeps playing if you switch screens. If you hear nothing, check that your phone is not on silent mode.</p>
+  <div class="row" style="margin-bottom:12px"><label class="f">Unit<select id="lSel"></select></label><label class="f">Speed<select id="lRate"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option></select></label><label class="f">Captions<select id="lCap"><option value="1">On</option><option value="0">Off</option></select></label></div>
+  <div class="stage" id="stage"><div class="side"><div><div class="un" id="lUn"></div><h2 id="lUt"></h2></div><div class="sn" id="lSn"></div></div><div class="main"><h3 id="lH"></h3><div id="lLines"></div></div></div>
+  <div class="cap" id="lCapT" aria-live="polite"></div>
+  <div class="lbar" id="lBar" role="slider" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><i id="lProg" style="width:0"></i></div>
+  <div class="row" style="justify-content:space-between"><div class="row"><button class="pri" id="lPlay" style="min-width:110px">Play</button><button id="lPrev">Previous slide</button><button id="lNext">Next slide</button></div><span class="small muted" id="lTime"></span></div>
+  <div class="slist" id="lSlides"></div>
+  <div class="row" style="margin-top:10px"><button id="lRead">Read this unit</button><button id="lPrac">Practise this unit</button><button id="lNextU">Next unit</button></div>
+  <audio id="la" preload="metadata"></audio>
+</section>
+
+<section class="view" id="v-labs">
+  <h1>Lab skills practice</h1>
+  <p class="muted">Programs test hands-on skills in lab practical exams, marked with a checklist. Read the situation, start the timer, act it out (or say each step aloud), then tick what you did. Practise until you score 100%.</p>
+  <div class="row" style="margin-bottom:14px"><label class="f">Station<select id="labSel"></select></label></div>
+  <div class="grid2"><div class="qcard"><span class="tag g" id="labTime"></span><h2 style="margin-top:10px" id="labT"></h2><p class="say" id="labSet" style="background:var(--pink);color:var(--pinkink);border-radius:14px;padding:14px 16px"></p><div class="row"><button id="labSay">Listen</button><button class="pri" id="labGo">Start timer</button><span class="timer" id="labClock" style="font-size:32px"></span></div></div>
+  <div class="panel"><h3>Checklist</h3><div class="chk" id="labChk"></div><div class="row" style="margin-top:12px;justify-content:space-between"><b id="labScore"></b><button id="labReset" class="small">Clear</button></div></div></div>
+</section>
+
+<section class="view" id="v-software">
+  <h1>Pharmacy software</h1>
+  <p class="muted">Every Ontario pharmacy runs on dispensing software, and assistants use it all day: patient profiles, entering prescriptions, billing drug plans, printing labels, refills and ordering stock. Learn it in six lessons, then practise on the board below until you can finish every task.</p>
+  <div class="facts" style="margin:0 0 22px">
+    <div class="fact"><b>Kroll, Fillware, PharmaClik Rx, Propel Rx</b>Systems commonly seen in Ontario pharmacies. Some colleges train on one of them, and some job ads ask for experience with one.</div>
+    <div class="fact"><b>Same workflow</b>Screens differ, but every system follows the same steps: profile, Rx entry, claim, label, fill, check, pick-up. Learn the steps and you can learn any screen fast.</div>
+    <div class="fact"><b>Practice only</b>The board below is a generic trainer with invented patients, plans, prices and codes. It does not copy any company's screens.</div>
+  </div>
+  <h2>The six software lessons</h2>
+  <div class="grid3 softcards" id="softCards" style="margin-bottom:26px"></div>
+  <h2>How to use the practice board</h2>
+  <ol class="k" style="margin-bottom:18px"><li>Pick a practice task. Each one is a real job an assistant does, such as a new patient, a refill that's too soon or a rejected claim.</li><li>Work in the board the way you would at the counter: find or add the patient, enter the prescription, answer any alerts, send it through the workflow.</li><li>Press <b>Check my work</b>. You get a pass or a hint on what to fix.</li><li>Use <b>Start over</b> any time to reset the patients and stock. Your work saves on this device.</li></ol>
+  <div id="simHost"></div>
+</section>
+
+<section class="view" id="v-quiz">
+  <h1>Practice tests</h1>
+  <p class="muted">Over 300 original questions written for this app, grouped like the courses in Ontario programs, plus endless generated math and sig translation questions. Answer options are shuffled every time. Practice mode explains every answer. Unit test mode is timed and marked at the end, like a class test.</p>
+  <div class="row" style="margin-bottom:18px">
+    <label class="f">Topic<select id="qCat"></select></label>
+    <label class="f">Mode<select id="qMode"><option value="practice">Practice, instant feedback</option><option value="test">Unit test, 20 questions, 30 min</option><option value="missed">Only questions I missed</option></select></label>
+    <button class="pri" id="qStart" style="align-self:end">Start</button>
+  </div>
+  <div class="grid2"><div id="qArea"></div><div><div class="panel"><h3>Your scores by topic</h3><div class="bars" id="qStats"></div><p class="small muted" id="qTotal" style="margin-top:10px"></p><button id="qReset" class="small">Reset practice history</button></div></div></div>
+</section>
+
+<section class="view" id="v-final">
+  <h1>Mock final exam</h1>
+  <p class="muted">A full-length practice final: 62 questions across every topic, including 10 calculations, 2 sig translations and pharmacy software, in 90 minutes. Choose in the settings whether the calculator is allowed, to match your school. Answer options are shuffled, and every attempt draws a new mix. You can move between questions and change answers before you submit. Results show your score by topic and every answer you missed.</p>
+  <div id="fArea"></div>
+</section>
+
+<section class="view" id="v-math">
+  <h1>Math lab</h1>
+  <p class="muted">Endless pharmacy calculations with worked solutions. Many programs set a high pass mark on math, so practise until you get them right every time. Type a number only; round as the question says.</p>
+  <div class="calcnote small"><b>Can you use a calculator?</b> It depends on the test. The PEBC pharmacy technician exams give you an on-screen scientific calculator. College and career college tests vary: many allow a basic, non-programmable calculator (no phones), and some math quizzes are done by hand. Check your course outline. Set "Calculator" to match your test. When it is allowed, a <b>Calculator</b> button appears at the bottom right. Practise both ways, and always estimate first.</div>
+  <div class="row" style="margin-bottom:18px"><label class="f">Problem type<select id="mType"></select></label><label class="f">Calculator<select id="mCalc"><option value="1">Allowed</option><option value="0">Not allowed</option></select></label><label class="f">Mode<select id="mMode"><option value="drill">Drill, one at a time</option><option value="test">Math test, 20 questions, 40 min</option></select></label><button class="pri" id="mStart" style="align-self:end">Start</button></div>
+  <div class="grid2"><div id="mArea"></div><div class="panel"><h3>Formulas</h3><ul class="k small"><li>Quantity = dose x times per day x days</li><li>Days supply = quantity / daily dose</li><li>mL = dose (mg) / concentration (mg per mL)</li><li>1 g = 1000 mg; 1 mg = 1000 mcg; 1 L = 1000 mL</li><li>1 kg = 2.2 lb; 1 tsp = 5 mL; 1 tbsp = 15 mL</li><li>% w/w = g per 100 g; % w/v = g per 100 mL</li><li>C1 x V1 = C2 x V2 (dilution)</li><li>U-100 insulin = 100 units per mL</li><li>Price = cost x (1 + markup) + dispensing fee</li><li>Margin % = (price - cost) / price x 100</li></ul><p class="small muted" id="mScore"></p></div></div>
+</section>
+
+<section class="view" id="v-drugs">
+  <h1>Drug names trainer</h1>
+  <p class="muted">Common drugs dispensed in Ontario with Canadian brand names, class and use. Press the speaker to hear how a name sounds. Then test yourself.</p>
+  <div class="row" style="margin-bottom:14px"><label class="f">Quiz type<select id="dType"><option value="gb">Generic to brand</option><option value="bg">Brand to generic</option><option value="cl">Generic to class</option><option value="use">Generic to use</option></select></label><button class="pri" id="dStart" style="align-self:end">Quiz me</button><span class="small muted" id="dScore" style="align-self:end"></span></div>
+  <div id="dArea" style="margin-bottom:24px"></div>
+  <h2>Drug list</h2>
+  <input type="search" id="dFind" placeholder="Filter, e.g. statin or diabetes" aria-label="Filter drugs" style="width:100%;max-width:420px;margin-bottom:10px">
+  <div class="scroll"><table><thead><tr><th>Generic</th><th>Brand</th><th>Class</th><th>Used for</th><th><span class="small">Hear</span></th></tr></thead><tbody id="dRows"></tbody></table></div>
+  <p class="small muted" style="margin-top:8px">Brand names belong to their owners and are listed only to help learners match names. Generic forms of many of these are also sold.</p>
+</section>
+
+<section class="view" id="v-cards">
+  <h1>Flashcards</h1>
+  <p class="muted">Tap the card to flip. Cards you know move up a box and come back less often.</p>
+  <div class="row" style="justify-content:center;margin-bottom:12px"><label class="f">Deck<select id="fDeck"></select></label></div>
+  <div class="boxes" id="fBoxes"></div>
+  <div class="fc" id="fc"><div class="fci" id="fci"><div class="fside ffront" id="fFront"></div><div class="fside fback" id="fBack"></div></div></div>
+  <div class="row" style="justify-content:center;margin-top:18px"><button id="fAgain">Again</button><button id="fSay">Listen</button><button class="pri" id="fGot">Got it</button></div>
+  <p class="small muted" style="text-align:center;margin-top:10px">Keys: space flips, 1 is again, 2 is got it.</p>
+</section>
+
+<section class="view" id="v-tech">
+  <h1>Next step: become a pharmacy technician</h1>
+  <p class="muted">Pharmacy technicians are regulated by the Ontario College of Pharmacists. They can do the technical check on prescriptions and take on more responsibility. Here are the Ontario steps for graduates of an accredited Canadian program, as OCP describes them. Tick each one as you finish.</p>
+  <div class="facts" style="margin:0 0 24px">
+    <div class="fact"><b>CCAPP</b>You need an accredited pharmacy technician program, usually a two-year diploma.</div>
+    <div class="fact"><b>PEBC Parts I and II</b>Multiple-choice exam, then the OSPE practical stations.</div>
+    <div class="fact"><b>About $2,734</b>OCP's estimate: about $884 College fees plus $1,850 third-party fees, before annual fees and insurance.</div>
+    <div class="fact"><b>About 6 months</b>OCP's estimate if you plan ahead after graduating.</div>
+  </div>
+  <ol class="steplist" id="techList"></ol>
+  <div class="pinkb" style="margin-top:24px"><b>Trained outside Canada?</b> International pharmacy technicians follow a different OCP route. Check <a href="https://ocpinfo.com/applicants/registration-requirements/" target="_blank" rel="noopener">OCP's registration requirements</a>. Rules and fees change: always confirm with OCP and PEBC.</div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="panel sister"><div><b>Also from us: Ontario Pharmacist Path</b><div class="small">For internationally trained pharmacists working toward an Ontario licence.</div></div><a class="btn" href="../">Open Pharmacist Path</a></div>
+  <p style="margin-top:18px"><b>Independent study aid.</b> Ontario Pharmacy Assistant Path is not affiliated with, endorsed by, or connected to the Ontario College of Pharmacists (OCP), the Pharmacy Examining Board of Canada (PEBC), NAPRA, CCAPP or any college. Questions and summaries are original and simplified; they are not taken from any school's exams and do not guarantee a result. Follow your own program's syllabus, your instructors and pharmacy policies. Not medical advice.</p><p><b>Privacy.</b> No accounts, ads or tracking. Your progress stays only on this device. Facts last checked 7 December 2026. <a href="privacy.html">Privacy policy</a></p><p><button id="aboutBtn" class="small">About and disclaimer</button> <span class="small">Version 3.0</span></p></div></footer>
+<div class="modal" id="disc" role="dialog" aria-modal="true" aria-labelledby="discT"><div><h2 id="discT">Before you start</h2><p>Ontario Pharmacy Assistant Path is a free, independent study companion for pharmacy assistant students and new assistants.</p><ul class="k"><li>It is <b>not affiliated with or endorsed by OCP, PEBC, NAPRA, CCAPP or any college</b>.</li><li>All questions are original. They are not real exam questions, and using this app does not guarantee a pass.</li><li>Your program's syllabus and your instructors come first. Laws, fees and programs change: confirm with <a href="https://ocpinfo.com" target="_blank" rel="noopener">ocpinfo.com</a> and your school.</li><li>Drug information is simplified for study and is not medical advice.</li><li>No accounts or tracking. Your progress is saved only on this device.</li></ul><button class="pri" id="discOk">I understand</button></div></div>
+<div class="speak" id="speak" role="status"><span id="speakT">Reading aloud…</span><button id="speakStop">Stop</button></div>
+
+<script src="units1.js"></script><script src="units2.js"></script><script src="units3.js"></script><script src="units4.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="units5.js"></script><script src="q3.js"></script><script src="q4.js"></script><script src="sim.js"></script><script src="audio/lessons.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const VIEWS=['path','course','lessons','quiz','final','math','labs','software','drugs','cards','tech'];
+const MOD=UNITS;const MODCAT={};UNITS.forEach(u=>MODCAT[u.id]=u.cat);
+const LES=window.LESSONS||{};
+QS.forEach((q,i)=>q.id='q'+i);
+/* show bank questions with shuffled options */
+const prep=q=>{const idx=shuf(q.o.map((_,i)=>i));return Object.assign({},q,{o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)})};
+const clock=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return m+':'+String(s).padStart(2,'0')};
+
+/* state */
+const KEY='pharmasst-v1';
+let S={done:{},sel:0,mod:0,mdone:{},q:{},box:{},tech:{},finals:[],math:{r:0,n:0},drug:{r:0,n:0},les:{},lab:{},calcM:'1',calcF:'1'};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+['les','lab'].forEach(k=>{if(!S[k])S[k]={}});if(S.mod>=UNITS.length)S.mod=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- audio ----------
+   Recorded MP3 audio (natural voice) is used for lessons and drug names, so it works on every phone and browser.
+   Browser speech is only a fallback for quiz text and flashcards. It is split into short sentences (Chrome stops long speech
+   after about 15 seconds), waits for voices to load (phones load them late), and is kept alive with pause/resume. */
+const la=$('#la');
+const synth=window.speechSynthesis;let voices=[];
+const vScore=v=>(v.lang==='en-CA')*2+(/natural|google|samantha|enhanced|premium|neural/i.test(v.name)?1:0);
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+const bar=$('#speak');let keep=null,sfx=null;
+const NTTS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
+const plain=s=>String(s).replace(/<[^>]+>/g,'');
+function note(t,ms){$('#speakT').textContent=t;bar.classList.add('on');if(ms)setTimeout(()=>bar.classList.remove('on'),ms)}
+function stopAll(){try{la.pause()}catch(e){}if(sfx){sfx.pause();sfx=null}NTTS&&NTTS.stop().catch(()=>{});if(synth)synth.cancel();clearInterval(keep);bar.classList.remove('on');setPlayBtn()}
+function speak(text){
+ stopAll();text=plain(text);
+ if(NTTS){note('Reading aloud…');NTTS.speak({text,lang:'en-CA',rate:1}).then(()=>bar.classList.remove('on')).catch(()=>bar.classList.remove('on'));return}
+ if(!synth||!window.SpeechSynthesisUtterance){note('This browser cannot read text aloud. The video lessons have recorded audio.',4000);return}
+ const parts=(text.match(/[^.!?;:]+[.!?;:]*/g)||[text]).map(x=>x.trim()).filter(Boolean).flatMap(x=>x.length<200?[x]:x.split(/,\s*/));
+ let started=false,i=0;
+ const next=()=>{if(i>=parts.length){bar.classList.remove('on');clearInterval(keep);return}
+  const u=new SpeechSynthesisUtterance(parts[i++]);const v=voices[0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-CA';u.rate=1;
+  u.onstart=()=>{started=true};u.onend=next;u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;bar.classList.remove('on');clearInterval(keep);if(e.error==='not-allowed')note('Tap Listen again to allow sound.',3500)};
+  synth.speak(u)};
+ note('Reading aloud…');
+ setTimeout(()=>{synth.resume();next();keep=setInterval(()=>{if(synth.speaking&&!synth.paused){synth.pause();synth.resume()}},9000);
+  setTimeout(()=>{if(!started&&!synth.speaking)note('No voice is available in this browser. Try Chrome or Safari, or use the video lessons.',5000)},2500)},80);
+}
+$('#speakStop').onclick=stopAll;
+/* drug name audio sprite */
+const DC=window.DRUGCUES||{};
+function sayDrug(name,withBrand){const d=DRUGS.find(x=>x[0]===name);const fb=()=>speak(name+(withBrand&&d&&d[1][0]!=='('?', brand '+d[1]:''));const c=DC[name];if(!c)return fb();
+ stopAll();const st=c[0],end=withBrand?c[2]:c[1];const me=new Audio('audio/drugnames.mp3');sfx=me;
+ const go=()=>{try{me.currentTime=st}catch(e){}};me.addEventListener('loadedmetadata',go,{once:true});go();
+ me.ontimeupdate=()=>{if(me.currentTime>=end)me.pause()};const p=me.play();if(p)p.catch(fb)}
+
+/* ---------- path ---------- */
+const STEPS=[
+ {s:'Learn the role',t:'Understand what an assistant does',b:['Watch the first three video lessons: the pharmacy team, the health system and the law.','Know the line: assistants support dispensing, customer service, billing and inventory; pharmacists and technicians do the checks and anything clinical.','Visit or call a few pharmacies and ask what their assistants do day to day.'],go:'lessons'},
+ {s:'Pick training',t:'Choose how you will train',b:['Public college: Ontario College Certificate in community pharmacy assistant, about 30 weeks over two terms, with labs and a field placement (for example Conestoga, Fanshawe, Niagara).','Private career college: diploma programs of about 32 to 40 weeks with a 140 to 200 hour placement. Check the school is registered in Ontario.','On the job: no licence is required, so some pharmacies hire and train. A course still helps you get hired.','Ask each school about class size, lab time, placement sites, and whether you need first aid, CPR and a police check before placement.'],go:'course'},
+ {s:'Pass your courses',t:'Study and pass every course',b:['Watch one video lesson a day, then read the unit and take its practice test until you score 80% or more.','Do the Math lab every day: calculation tests usually need a high mark.','Practise the lab skills checklists before your practical exams.','Learn the top drugs with the Drug names trainer and the flashcards.','Two weeks before finals, take the mock final exam and review every miss.'],go:'quiz'},
+ {s:'Placement',t:'Shine in your field placement',b:['Get your documents ready early: police check, immunization record, first aid and CPR if your program asks.','Arrive early, dress professionally, keep everything confidential.','Ask to practise intake, data entry, filling, billing, compliance packs and inventory.','Keep a log of what you did. Ask your preceptor for feedback each week.'],go:'labs'},
+ {s:'Get hired',t:'Apply and interview',b:['Build a one-page resume: training, placement tasks, pharmacy software you used, languages, customer service.','Apply to chain, independent, hospital, long-term care and compounding pharmacies. Your placement site may hire you.','Practise answers: a time you handled an upset customer, how you stay accurate when busy, what you would refer to the pharmacist.','Bring copies of your certificates (first aid, CPR, WHMIS).'],go:'course'},
+ {s:'Grow',t:'Keep growing, or become a technician',b:['Learn new skills at work: compounding, long-term care packaging, inventory, front store.','Many assistants become regulated pharmacy technicians through an accredited two-year program.','See the Become a technician tab for the Ontario steps.'],go:'tech'}
+];
+function renderPath(){
+ const n=STEPS.filter((_,i)=>S.done[i]).length;
+ $('#doneN').textContent=n+' of 6';$('#meter').style.width=(n/6*100)+'%';
+ const nx=STEPS.findIndex((_,i)=>!S.done[i]);
+ $('#nextUp').textContent=nx<0?'All done. Well done!':'Next: '+STEPS[nx].s;
+ $('#pockets').innerHTML=STEPS.map((x,i)=>`<button class="pk${S.done[i]?' done':''}${S.sel===i?' sel':''}" data-i="${i}" aria-label="Step ${i+1}: ${x.s}${S.done[i]?', done':''}"><b>${i+1}</b><span>${x.s}</span></button>`).join('');
+ const st=STEPS[S.sel];
+ $('#stepLabel').innerHTML=`<div class="lh"><b>Step ${S.sel+1} of 6</b><span class="small">${S.done[S.sel]?'Done':'To do'}</span></div><div class="lb"><h2>${st.t}</h2><ul class="k">${st.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><button class="pri" id="tog">${S.done[S.sel]?'Mark not done':'Pop it: mark done'}</button><button id="sayStep">Listen</button><a class="btn" href="#${st.go}">Go</a>${S.sel<5?'<button id="nxt">Next step</button>':''}</div></div>`;
+ renderDash();
+}
+$('#v-path').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i){S.sel=+b.dataset.i;save();renderPath()}
+ else if(b.id==='tog'){S.done[S.sel]=!S.done[S.sel];save();renderPath()}
+ else if(b.id==='nxt'){S.sel++;save();renderPath()}
+ else if(b.id==='sayStep'){const st=STEPS[S.sel];speak(st.t+'. '+st.b.join(' '))}});
+function renderDash(){
+ const md=MOD.filter(m=>S.mdone[m.id]).length;const lw=MOD.filter(m=>S.les[m.id]).length;
+ const tot=Object.values(S.q);const right=tot.filter(x=>x).length;
+ const best=S.finals.length?Math.max(...S.finals.map(f=>f.pct)):null;
+ const mr=S.math.n?Math.round(S.math.r/S.math.n*100):null;
+ const card=(h,big,t)=>`<a class="panel" href="#${h}" style="text-decoration:none;color:inherit"><div class="big">${big}</div><div class="muted">${t}</div></a>`;
+ $('#dash').innerHTML=card('lessons',lw+'/'+MOD.length,'video lessons finished')+card('course',md+'/'+MOD.length,'course units done')+card('quiz',tot.length?Math.round(right/tot.length*100)+'%':'–',`practice questions right (${tot.length} of ${QS.length} tried)`)+card('final',best===null?'–':best+'%','best mock final score')+card('math',mr===null?'–':mr+'%',`math accuracy (${S.math.n} problems)`);
+}
+
+/* ---------- course ---------- */
+function renderCourse(){if(window.CALCUI&&location.hash==='#course')setTimeout(calcVis);
+ $('#courseN').textContent=`${MOD.filter(m=>S.mdone[m.id]).length} of ${MOD.length} units done`;
+ $('#modNav').innerHTML=MOD.map((m,i)=>`<button data-m="${i}" class="${i===S.mod?'on':''} ${S.mdone[m.id]?'dn':''}">${i+1}. ${esc(m.t)}</button>`).join('');
+ $('#modSel').innerHTML=MOD.map((m,i)=>`<option value="${i}" ${i===S.mod?'selected':''}>${i+1}. ${esc(m.t)}${S.mdone[m.id]?' ✓':''}</option>`).join('');
+ const m=MOD[S.mod];const nq=QS.filter(q=>q.c===m.cat).length;const isM=m.cat==='math';
+ $('#modBody').innerHTML=`<span class="tag g">Unit ${S.mod+1} of ${MOD.length}</span> <span class="tag">${esc(CATS[m.cat])}</span><h2 style="margin-top:8px">${esc(m.t)}</h2><p class="muted">${esc(m.i)}</p>
+ <div class="row" style="margin-bottom:6px"><button class="pri" id="mWatch">▶ Watch the video lesson${LES[m.id]?` (${Math.round(LES[m.id].dur/60)} min)`:''}</button><button id="mDone">${S.mdone[m.id]?'Done ✓ (undo)':'Mark unit done'}</button></div>
+ <div class="obj"><b>By the end of this unit you can:</b><ul class="k" style="margin:.4em 0 0">${m.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ ${m.sec.map(sc=>`<div class="lsec"><h3>${esc(sc.h)}</h3>${sc.s.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('')}
+ ${m.ex&&m.ex.length?`<h3>On the job</h3>${m.ex.map(e=>`<div class="scn"><p><b>Situation.</b> ${esc(e.q)}</p><p style="margin:0"><b>What to do.</b> ${esc(e.a)}</p></div>`).join('')}`:''}
+ ${m.mist&&m.mist.length?`<h3 style="margin-top:18px">Common mistakes</h3><ul class="k">${m.mist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <div class="pinkb" style="margin:16px 0"><b>Exam tip.</b> ${esc(m.tip)}</div>
+ <h3>Key terms</h3><dl class="terms">${m.k.map(k=>`<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>
+ <div class="row" style="margin-top:20px"><button class="pri" id="mPrac">${isM?'Open the Math lab':`Practise ${esc(CATS[m.cat])} (${nq} questions)`}</button>${m.cat==='soft'?'<a class="btn" href="#software">Open the practice board</a>':''}${S.mod>0?'<button id="mPrev">Previous unit</button>':''}${S.mod<MOD.length-1?'<button id="mNext">Next unit</button>':''}</div>`;
+}
+$('#modNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mod=+b.dataset.m;save();renderCourse();$('#modBody').scrollIntoView({block:'start'})});
+$('#modSel').onchange=e=>{S.mod=+e.target.value;save();renderCourse()};
+$('#qCat').addEventListener('change',()=>calcVis());
+function practise(m){if(m.cat==='math'){$('#mType').value=m.id==='bmath'?'price':'all';location.hash='math'}else{$('#qCat').value=m.cat;$('#qMode').value='practice';location.hash='quiz';startQuiz()}}
+$('#modBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=MOD[S.mod];
+ if(b.id==='mWatch'){openLesson(S.mod,true);location.hash='lessons'}
+ else if(b.id==='mDone'){S.mdone[m.id]=!S.mdone[m.id];save();renderCourse();renderDash()}
+ else if(b.id==='mNext'){S.mod++;save();renderCourse();scrollTo(0,0)}
+ else if(b.id==='mPrev'){S.mod--;save();renderCourse();scrollTo(0,0)}
+ else if(b.id==='mPrac')practise(m)});
+$('#modFind').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase();if(t.length<3){$('#findRes').innerHTML='';return}
+ const hits=[];MOD.forEach((m,i)=>{[m.i,...m.sec.flatMap(x=>x.s),...(m.ex||[]).flatMap(x=>[x.q,x.a]),m.tip,...m.k.map(k=>k.join(': '))].forEach(x=>{if(x.toLowerCase().includes(t))hits.push([i,x])})});
+ $('#findRes').innerHTML=`<div class="panel" style="margin-bottom:18px"><b>${hits.length} match${hits.length===1?'':'es'}</b>${hits.slice(0,12).map(h=>`<p class="small" style="margin:.6em 0"><button class="small" data-go="${h[0]}">Unit ${h[0]+1}</button> ${esc(h[1])}</p>`).join('')}</div>`});
+$('#findRes').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.mod=+b.dataset.go;save();renderCourse();$('#findRes').innerHTML='';$('#modFind').value=''});
+
+/* ---------- video lessons ---------- */
+let L={u:0,slide:-1,line:-1,d:null};
+$('#lSel').innerHTML=MOD.map((m,i)=>`<option value="${i}">${i+1}. ${esc(m.t)}${LES[m.id]?` (${Math.round(LES[m.id].dur/60)} min)`:''}</option>`).join('');
+const fmtT=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')};
+function setPlayBtn(){const b=$('#lPlay');if(b)b.textContent=la.paused?'▶ Play':'❚❚ Pause'}
+function openLesson(i,auto){stopAll();L.u=i;L.slide=-1;L.line=-1;$('#lSel').value=i;const m=MOD[i];L.d=LES[m.id];
+ $('#lUn').textContent=`Unit ${i+1} of ${MOD.length}`;$('#lUt').textContent=m.t;
+ if(!L.d){$('#lH').textContent='Audio for this lesson is not available yet.';$('#lLines').innerHTML='';$('#lSlides').innerHTML='';return}
+ la.src='audio/'+m.id+'.mp3';la.playbackRate=+$('#lRate').value;
+ $('#lSlides').innerHTML=L.d.slides.map((s,j)=>`<button data-s="${j}">${j+1}. ${esc(s.h)}</button>`).join('');
+ showSlide(0,0,true);$('#lTime').textContent='0:00 / '+fmtT(L.d.dur);$('#lProg').style.width='0';
+ if(auto){const p=la.play();if(p)p.catch(()=>note('Press Play to start the lesson.',3000))}
+ setPlayBtn()}
+function showSlide(j,line,force){const sl=L.d.slides[j];if(!sl)return;
+ if(j!==L.slide||force){L.slide=j;L.line=-1;$('#lSn').textContent=(j+1)+'/'+L.d.slides.length;$('#lH').textContent=sl.h;
+  $('#lLines').innerHTML=sl.lines.map((x,k)=>`<p class="ln" data-k="${k}">${esc(x)}</p>`).join('');
+  $$('#lSlides button').forEach((b,k)=>b.classList.toggle('on',k===j))}
+ if(line!==L.line){L.line=line;$$('#lLines .ln').forEach((p,k)=>{p.classList.toggle('now',k===line);p.classList.toggle('seen',k<line)});
+  $('#lCapT').textContent=$('#lCap').value==='1'?(sl.lines[line]||''):''}}
+function where(t){const sl=L.d.slides;let j=0;for(let k=0;k<sl.length;k++)if(sl[k].cues[0]<=t+0.05)j=k;let ln=0;sl[j].cues.forEach((c,k)=>{if(c<=t+0.05)ln=k});return [j,ln]}
+la.addEventListener('timeupdate',()=>{if(!L.d)return;const t=la.currentTime;const [j,ln]=where(t);showSlide(j,ln);
+ $('#lProg').style.width=(t/L.d.dur*100)+'%';$('#lTime').textContent=fmtT(t)+' / '+fmtT(L.d.dur)});
+la.addEventListener('play',setPlayBtn);la.addEventListener('pause',setPlayBtn);
+la.addEventListener('ended',()=>{const m=MOD[L.u];S.les[m.id]=1;save();renderDash();setPlayBtn();$('#lCapT').textContent='Lesson complete. Try the practice questions next.'});
+la.addEventListener('error',()=>{if(la.getAttribute('src'))note('The lesson audio could not load. Check your connection and try again.',4000)});
+$('#lPlay').onclick=()=>{if(!L.d)return;if(la.paused){if(synth)synth.cancel();const p=la.play();if(p)p.catch(()=>note('Tap Play again to allow sound. On iPhone, turn off silent mode.',4000))}else la.pause()};
+const goSlide=j=>{if(!L.d)return;j=Math.max(0,Math.min(L.d.slides.length-1,j));la.currentTime=L.d.slides[j].cues[0];showSlide(j,0)};
+$('#lPrev').onclick=()=>goSlide(L.slide-1);$('#lNext').onclick=()=>goSlide(L.slide+1);
+$('#lSlides').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)goSlide(+b.dataset.s)});
+$('#lBar').addEventListener('click',e=>{if(!L.d)return;const r=e.currentTarget.getBoundingClientRect();la.currentTime=(e.clientX-r.left)/r.width*L.d.dur});
+$('#lLines').addEventListener('click',e=>{const p=e.target.closest('.ln');if(p&&L.d)la.currentTime=L.d.slides[L.slide].cues[+p.dataset.k]});
+$('#lSel').onchange=e=>openLesson(+e.target.value,false);
+$('#lRate').onchange=e=>{la.playbackRate=+e.target.value};
+$('#lCap').onchange=()=>{L.line=-1};
+$('#lRead').onclick=()=>{S.mod=L.u;save();renderCourse();location.hash='course'};
+$('#lPrac').onclick=()=>practise(MOD[L.u]);
+$('#lNextU').onclick=()=>{if(L.u<MOD.length-1)openLesson(L.u+1,true)};
+document.addEventListener('keydown',e=>{if(location.hash!=='#lessons'||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('#lPlay').click()}else if(e.key==='ArrowRight')goSlide(L.slide+1);else if(e.key==='ArrowLeft')goSlide(L.slide-1)});
+
+/* ---------- lab skills ---------- */
+let labT=null;
+$('#labSel').innerHTML=LABS.map((l,i)=>`<option value="${i}">${i+1}. ${esc(l.t)}</option>`).join('');
+function renderLab(){const i=+$('#labSel').value,l=LABS[i];const st=S.lab[i]||{};
+ $('#labT').textContent=l.t;$('#labSet').textContent=l.set;$('#labTime').textContent=l.time+' minute station';
+ $('#labChk').innerHTML=l.c.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${st[k]?'checked':''}><span>${esc(c)}</span></label>`).join('');labScore()}
+function labScore(){const l=LABS[+$('#labSel').value];const n=$$('#labChk input:checked').length;$('#labScore').innerHTML=`<span class="${n===l.c.length?'pass':''}">${n} of ${l.c.length} steps (${Math.round(n/l.c.length*100)}%)</span>`}
+$('#labSel').onchange=()=>{clearInterval(labT);$('#labClock').textContent='';renderLab()};
+$('#labChk').addEventListener('change',e=>{const i=+$('#labSel').value;S.lab[i]=S.lab[i]||{};S.lab[i][e.target.dataset.k]=e.target.checked;save();labScore()});
+$('#labReset').onclick=()=>{S.lab[+$('#labSel').value]={};save();renderLab()};
+$('#labSay').onclick=()=>{const l=LABS[+$('#labSel').value];speak(l.t+'. '+l.set)};
+$('#labGo').onclick=()=>{clearInterval(labT);const l=LABS[+$('#labSel').value];const end=Date.now()+l.time*60e3;const tick=()=>{const r=end-Date.now();$('#labClock').textContent=clock(r);if(r<=0){clearInterval(labT);$('#labClock').textContent='Time!'}};tick();labT=setInterval(tick,1000)};
+
+/* ---------- math generators ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const fmt=n=>(+n.toFixed(2)).toString();
+const FREQ=[[1,'once daily (OD)'],[2,'twice daily (BID)'],[3,'three times daily (TID)'],[4,'four times daily (QID)']];
+const MG={
+ qty:{n:'Quantity to dispense',g(){const d=pick([1,1,2]),f=pick(FREQ),days=pick([5,7,10,14,28,30]);const a=d*f[0]*days;return{q:`Sig: take ${d} tablet${d>1?'s':''} ${f[1]} for ${days} days. How many tablets do you dispense?`,a,u:'tablets',s:`${d} x ${f[0]} per day x ${days} days = ${a} tablets`}}},
+ days:{n:'Days supply',g(){const d=pick([1,2]),f=pick(FREQ),days=pick([15,20,25,30,45,60,90]);const q=d*f[0]*days;return{q:`${q} tablets are dispensed. Sig: ${d} tablet${d>1?'s':''} ${f[1]}. What is the days supply?`,a:days,u:'days',s:`Daily dose = ${d} x ${f[0]} = ${d*f[0]} tablets. ${q} / ${d*f[0]} = ${days} days`}}},
+ liq:{n:'Liquid dose (mL)',g(){const c=pick([[125,5],[250,5],[200,5],[400,5],[100,5],[50,1],[10,1]]);const ml=pick([2.5,4,5,6,7.5,8,10]);const per=c[0]/c[1];const dose=ml*per;return{q:`A suspension contains ${c[0]} mg/${c[1]} mL. The dose is ${fmt(dose)} mg. How many mL per dose?`,a:ml,u:'mL',s:`${c[0]} mg / ${c[1]} mL = ${fmt(per)} mg per mL. ${fmt(dose)} / ${fmt(per)} = ${ml} mL`}}},
+ vol:{n:'Total liquid volume',g(){const ml=pick([2.5,5,7.5,10,15]),f=pick(FREQ),days=pick([5,7,10,14]);const a=ml*f[0]*days;return{q:`Sig: ${ml} mL ${f[1]} for ${days} days. What total volume do you dispense?`,a,u:'mL',s:`${ml} x ${f[0]} x ${days} = ${fmt(a)} mL`}}},
+ conv:{n:'Unit conversions',g(){const t=R(0,5);
+  if(t===0){const v=pick([0.25,0.5,0.125,0.05,0.1]);return{q:`Convert ${v} mg to micrograms (mcg).`,a:v*1000,u:'mcg',s:`1 mg = 1000 mcg. ${v} x 1000 = ${fmt(v*1000)} mcg`}}
+  if(t===1){const v=pick([250,500,1500,2000,750]);return{q:`Convert ${v} mg to grams.`,a:v/1000,u:'g',s:`1 g = 1000 mg. ${v} / 1000 = ${fmt(v/1000)} g`}}
+  if(t===2){const v=pick([0.5,1.5,2,2.5,3]);return{q:`How many mL are in ${v} teaspoons?`,a:v*5,u:'mL',s:`1 tsp = 5 mL. ${v} x 5 = ${fmt(v*5)} mL`}}
+  if(t===3){const v=pick([1,2,0.5,3]);return{q:`How many mL are in ${v} tablespoon${v===1?'':'s'}?`,a:v*15,u:'mL',s:`1 tbsp = 15 mL. ${v} x 15 = ${fmt(v*15)} mL`}}
+  if(t===4){const kg=pick([10,15,20,25,30,40,50,60,70]);const lb=+(kg*2.2).toFixed(1);return{q:`A patient weighs ${lb} lb. What is the weight in kg?`,a:kg,u:'kg',s:`1 kg = 2.2 lb. ${lb} / 2.2 = ${kg} kg`}}
+  const v=pick([0.5,1.5,2,2.5]);return{q:`Convert ${v} L to mL.`,a:v*1000,u:'mL',s:`1 L = 1000 mL. ${v} x 1000 = ${fmt(v*1000)} mL`}}},
+ wt:{n:'Weight-based doses',g(){const kg=pick([10,12,15,18,20,25,30]);const lb=+(kg*2.2).toFixed(1);const mk=pick([5,10,15,20,25]);const a=kg*mk;return{q:`A child weighs ${lb} lb. The dose is ${mk} mg/kg. How many mg is one dose?`,a,u:'mg',s:`${lb} lb / 2.2 = ${kg} kg. ${kg} x ${mk} = ${a} mg`}}},
+ pct:{n:'Percent strength',g(){const p=pick([0.5,1,2,2.5,5]),g=pick([15,30,50,100,454]);const t=pick(['cream','ointment']);const a=p*g/100;return{q:`How many grams of drug are in ${g} g of a ${p}% ${t}? (Round to 2 decimals.)`,a:+a.toFixed(2),u:'g',s:`${p}% w/w = ${p} g per 100 g. ${g} x ${p} / 100 = ${fmt(a)} g`}}},
+ dil:{n:'Dilutions (C1V1 = C2V2)',g(){const c1=pick([10,20,50]),c2=pick([1,2,5].filter(x=>x<c1)),v1=pick([10,20,50,100]);const a=c1*v1/c2;return{q:`You dilute ${v1} mL of a ${c1}% solution to ${c2}%. What is the final volume?`,a,u:'mL',s:`C1 x V1 = C2 x V2. ${c1} x ${v1} = ${c2} x V2. V2 = ${fmt(a)} mL`}}},
+ ins:{n:'Insulin and inhalers',g(){if(Math.random()<.5){const u=pick([10,12,15,20,25,30,50,60]);return{q:`A U-100 insulin pen holds 3 mL. The patient uses ${u} units a day. How many days does one pen last?`,a:300/u,u:'days',s:`3 mL x 100 units/mL = 300 units. 300 / ${u} = ${300/u} days`}}
+  const doses=pick([120,200]);const p=doses===200?pick([2,4,8]):pick([2,4,6,8]);const ppd=p;return{q:`An inhaler has ${doses} puffs. Sig: ${p/2} puff${p/2>1?'s':''} twice daily. How many days will it last?`,a:doses/ppd,u:'days',s:`${p/2} x 2 = ${ppd} puffs per day. ${doses} / ${ppd} = ${doses/ppd} days`}}},
+ drops:{n:'Eye drops',g(){const ml=pick([5,10]),d=pick([1,2]),eyes=pick([['OU (both eyes)',2],['OD (right eye)',1]]),f=pick(FREQ.slice(1));const per=d*eyes[1]*f[0];const tot=ml*20;const a=Math.floor(tot/per);return{q:`A ${ml} mL bottle of eye drops (assume 20 drops per mL). Sig: ${d} drop${d>1?'s':''} ${eyes[0]} ${f[1]}. How many full days will it last?`,a,u:'days',s:`${ml} x 20 = ${tot} drops. Per day: ${d} x ${eyes[1]} x ${f[0]} = ${per}. ${tot} / ${per} = ${fmt(tot/per)}, so ${a} full days`}}},
+ price:{n:'Pricing and profit',g(){const t=R(0,2);
+  if(t===0){const c=R(8,80),m=pick([20,25,30,40,50]),fee=pick([9.99,10.99,11.99,12.5]);const a=+(c*(1+m/100)+fee).toFixed(2);return{q:`Drug cost is $${c}.00. The pharmacy adds a ${m}% markup on cost and a $${fee} dispensing fee. What is the prescription price? (Dollars, 2 decimals.)`,a,u:'$',s:`${c} x ${1+m/100} = ${fmt(c*(1+m/100))}; + ${fee} = $${a.toFixed(2)}`}}
+  if(t===1){const c=pick([6,8,12,15,20,30]),p=pick([10,12,16,20,25,40].filter(x=>x>c));const a=+((p-c)/p*100).toFixed(1);return{q:`An OTC item costs the pharmacy $${c} and sells for $${p}. What is the margin as a percent of selling price? (1 decimal.)`,a,u:'%',s:`Profit = ${p} - ${c} = ${p-c}. ${p-c} / ${p} x 100 = ${a}%`}}
+  const pr=pick([20,25,40,50,80]),d=pick([10,15,20,25]);const a=+(pr*(1-d/100)).toFixed(2);return{q:`A product is $${pr}.00 and goes on sale at ${d}% off. What is the sale price before tax?`,a,u:'$',s:`${pr} x ${1-d/100} = $${a.toFixed(2)}`}}}
+};
+const mKeys=Object.keys(MG);
+const genMath=t=>{const k=t&&t!=='all'?t:pick(mKeys);const p=MG[k].g();p.k=k;return p};
+const okNum=(v,a)=>Math.abs(v-a)<=Math.max(0.011,Math.abs(a)*0.005);
+function mathAsMCQ(){const p=genMath('all');const a=p.a;const cands=shuf([a*2,a/2,a+(a>=10?Math.round(a/10)*1:1),a*10,a-(a>2?1:0.5),a*1.5].map(x=>+(+x).toFixed(2)).filter(x=>x>0&&!okNum(x,a)));const ds=[...new Set(cands)].slice(0,3);const o=shuf([a,...ds]);return{c:'math',q:p.q,o:o.map(x=>(p.u==='$'?'$'+x.toFixed(2):fmt(x)+' '+p.u)),a:o.indexOf(a),e:p.s,gen:1}}
+
+/* ---------- practice tests ---------- */
+$('#qCat').innerHTML='<option value="all">All topics</option>'+Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')+'<option value="sig">Sig translation drill (generated)</option>';
+/* sig drill generator */
+const SIGF=[['OD','once a day'],['BID','twice a day'],['TID','three times a day'],['QID','four times a day'],['QHS','at bedtime'],['q4h','every 4 hours'],['q6h','every 6 hours']];
+const SIGT=[['',''],['PC',' after meals'],['AC',' before meals'],['c food',' with food'],['PRN pain',' as needed for pain']];
+const NUMS=[['i',1],['ii',2]];
+function genSig(){const t=Math.random();let sig,ans,alts=[];
+ if(t<0.62){const n=pick(NUMS),form=pick([['tab','tablet'],['cap','capsule']]),f=pick(SIGF),tm=f[0]==='QHS'?['','']:pick(SIGT),d=pick([5,7,10,14,30]);
+  const pl=n[1]>1?'s':'';const mk=(nn,ff,tt,dd)=>`Take ${nn} ${form[1]}${nn>1?'s':''} by mouth ${ff}${tt} for ${dd} days`;
+  sig=`${n[0]} ${form[0]} PO ${f[0]}${tm[0]?' '+tm[0]:''} x ${d}d`;ans=mk(n[1],f[1],tm[1],d);
+  alts=[mk(n[1],pick(SIGF.filter(x=>x!==f))[1],tm[1],d),mk(n[1]===1?2:1,f[1],tm[1],d),mk(n[1],f[1],pick(SIGT.filter(x=>x!==tm))[1],d),mk(n[1],f[1],tm[1],d===7?10:7)]}
+ else if(t<0.85){const n=pick(NUMS),eye=pick([['OD','the right eye'],['OS','the left eye'],['OU','both eyes']]),f=pick(SIGF.slice(0,4));
+  const mk=(nn,ee,ff)=>`Instill ${nn} drop${nn>1?'s':''} into ${ee} ${ff}`;sig=`${n[0]} gtt ${eye[0]} ${f[0]}`;ans=mk(n[1],eye[1],f[1]);
+  alts=[mk(n[1],pick([['OD','the right eye'],['OS','the left eye'],['OU','both eyes']].filter(x=>x!==eye))[1],f[1]),mk(n[1],eye[1].replace('eye','ear').replace('both eyes','both ears'),f[1]),mk(n[1]===1?2:1,eye[1],f[1]),mk(n[1],eye[1],pick(SIGF.slice(0,4).filter(x=>x!==f))[1])]}
+ else{const n=pick([['i',1],['ii',2]]),f=pick([['q4-6h PRN SOB','every 4 to 6 hours as needed for shortness of breath'],['BID','twice a day'],['QID PRN','four times a day as needed']]);
+  const mk=(nn,ff)=>`Inhale ${nn} puff${nn>1?'s':''} ${ff}`;sig=`${n[0]} puff${n[1]>1?'s':''} INH ${f[0]}`;ans=mk(n[1],f[1]);
+  alts=[mk(n[1]===1?2:1,f[1]),mk(n[1],'once a day'),`Take ${n[1]} tablet${n[1]>1?'s':''} by mouth ${f[1]}`,mk(n[1],'every hour')]}
+ const ds=[...new Set(alts.filter(x=>x!==ans))].slice(0,3);const o=shuf([ans,...ds]);
+ return {c:'term',q:`Translate this sig: ${sig}`,o,a:o.indexOf(ans),e:`${sig} means: ${ans}.`,gen:2}}
+let Q={list:[],i:0,mode:'practice',ans:[],t0:0,timer:null};
+function startQuiz(){
+ clearInterval(Q.timer);const cat=$('#qCat').value,mode=$('#qMode').value;
+ let pool=QS.filter(q=>cat==='all'||q.c===cat);
+ if(mode==='missed')pool=QS.filter(q=>S.q[q.id]===false&&(cat==='all'||q.c===cat));
+ let list=shuf(pool).map(prep);
+ if(cat==='math'||cat==='all'&&mode!=='missed'){const nm=cat==='math'?(mode==='test'?20:15):Math.max(2,Math.round(list.length*0.12));const ms=Array.from({length:nm},mathAsMCQ);list=cat==='math'?ms:shuf(list.concat(ms))}
+ if(cat==='sig')list=Array.from({length:mode==='test'?20:15},genSig);else if(cat==='term'||cat==='all'&&mode!=='missed')list=shuf(list.concat(Array.from({length:cat==='term'?6:4},genSig)));
+ if(mode==='test')list=list.slice(0,20);
+ if(!list.length){$('#qArea').innerHTML='<div class="panel">No questions here yet. If you chose "missed", you have none: well done.</div>';return}
+ Q={list,i:0,mode,ans:[],t0:Date.now(),timer:null};
+ if(mode==='test'){Q.end=Date.now()+30*60e3;Q.timer=setInterval(()=>{const l=Q.end-Date.now();const el=$('#qTime');if(el)el.textContent=clock(l);if(l<=0)finishTest()},1000)}
+ showQ();
+}
+function qHTML(q,n,tot,extra){return `<div class="qcard"><div class="row" style="justify-content:space-between"><span class="tag g">${esc(CATS[q.c])}</span><span class="small muted">Question ${n} of ${tot}</span>${extra||''}</div><h3 style="margin-top:12px;font-size:20px">${esc(q.q)}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}"><b>${'ABCD'[i]}.</b> ${esc(o)}</button>`).join('')}</div><div id="qFb"></div><div class="row"><button id="qSay">Listen</button><button id="qNext" class="pri" ${Q.mode==='practice'?'disabled':''}>${n===tot?(Q.mode==='test'?'Finish test':'Finish'):'Next'}</button></div></div>`}
+function showQ(){const q=Q.list[Q.i];
+ $('#qArea').innerHTML=qHTML(q,Q.i+1,Q.list.length,Q.mode==='test'?`<span class="timer" id="qTime" style="font-size:22px">${clock(Q.end-Date.now())}</span>`:'');
+ if(Q.mode==='test'&&Q.ans[Q.i]!=null)$$('.opt')[Q.ans[Q.i]].classList.add('pick');
+}
+$('#qArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q.list[Q.i];
+ if(b.dataset.o!=null){const o=+b.dataset.o;
+  if(Q.mode==='test'){Q.ans[Q.i]=o;$$('.opt').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');$('#qNext').disabled=false;return}
+  if($('#qNext').disabled===false)return;
+  const ok=o===q.a;Q.ans[Q.i]=o;if(!q.gen)S.q[q.id]=ok;else if(q.gen===1){S.math.n++;if(ok)S.math.r++}save();
+  $$('.opt').forEach((x,i)=>{x.disabled=true;if(i===q.a)x.classList.add('right');else if(i===o)x.classList.add('wrong')});
+  $('#qFb').innerHTML=`<div class="expl"><b class="${ok?'pass':'fail'}">${ok?'Correct.':'Not quite.'}</b> ${esc(q.e)}</div>`;$('#qNext').disabled=false;renderStats()}
+ else if(b.id==='qSay')speak(q.q+' '+q.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. '))
+ else if(b.id==='qNext'){if(Q.i<Q.list.length-1){Q.i++;showQ()}else if(Q.mode==='test')finishTest();else doneQuiz()}
+ else if(b.id==='qAgain')startQuiz()});
+function doneQuiz(){const r=Q.list.filter((q,i)=>Q.ans[i]===q.a).length;$('#qArea').innerHTML=`<div class="qcard"><h2>${r} of ${Q.list.length} right</h2><p class="muted">${r/Q.list.length>=.8?'Great work. Try a unit test next.':'Read the unit again, then retry the questions you missed.'}</p><div class="row"><button class="pri" id="qAgain">Go again</button></div></div>`;renderDash()}
+function finishTest(){clearInterval(Q.timer);let r=0;Q.list.forEach((q,i)=>{const ok=Q.ans[i]===q.a;if(ok)r++;if(!q.gen)S.q[q.id]=ok;else if(q.gen===1){S.math.n++;if(ok)S.math.r++}});save();renderStats();renderDash();
+ const pct=Math.round(r/Q.list.length*100);
+ $('#qArea').innerHTML=`<div class="qcard"><h2 class="${pct>=70?'pass':'fail'}">${pct}%: ${r} of ${Q.list.length}</h2><p class="muted">Time used ${clock(Date.now()-Q.t0)}.</p><h3>Review</h3>${reviewHTML(Q.list,Q.ans,true)}<div class="row" style="margin-top:12px"><button class="pri" id="qAgain">New test</button></div></div>`}
+function reviewHTML(list,ans,onlyWrong){const items=list.map((q,i)=>[q,ans[i]]).filter(([q,a])=>!onlyWrong||a!==q.a);if(!items.length)return '<p>No mistakes. Excellent.</p>';
+ return items.map(([q,a])=>`<div class="expl" style="margin:10px 0"><b>${esc(q.q)}</b><br><span class="fail">Your answer: ${a==null?'none':esc(q.o[a])}</span><br><span class="pass">Correct: ${esc(q.o[q.a])}</span><br><span class="small">${esc(q.e)}</span></div>`).join('')}
+function renderStats(){
+ $('#qStats').innerHTML=Object.entries(CATS).filter(([k])=>k!=='math').map(([k,v])=>{const ids=QS.filter(q=>q.c===k).map(q=>q.id);const tried=ids.filter(id=>id in S.q);const r=tried.filter(id=>S.q[id]).length;const pc=tried.length?Math.round(r/tried.length*100):0;return `<div class="bar"><span>${v}</span><span class="t"><i style="width:${pc}%"></i></span><span>${tried.length?pc+'%':'–'}</span></div>`}).join('')+`<div class="bar"><span>Pharmacy math</span><span class="t"><i style="width:${S.math.n?S.math.r/S.math.n*100:0}%"></i></span><span>${S.math.n?Math.round(S.math.r/S.math.n*100)+'%':'–'}</span></div>`;
+ const t=Object.keys(S.q).length;$('#qTotal').textContent=`${t} of ${QS.length} bank questions tried, plus endless math.`;
+}
+$('#qStart').onclick=startQuiz;
+$('#qReset').onclick=()=>{S.q={};save();renderStats();renderDash()};
+function idleQuiz(){$('#qArea').innerHTML=`<div class="qcard"><h3>Choose a topic and press Start</h3><p class="muted">${QS.length} questions in the bank across ${Object.keys(CATS).length-1} topics, plus generated math problems.</p></div>`}
+
+/* ---------- mock final ---------- */
+let F=null;
+function finalIdle(){const last=S.finals.slice(-5).reverse();
+ $('#fArea').innerHTML=`<div class="grid2"><div class="panel"><h3>Exam settings</h3><div class="row" style="align-items:end"><label class="f">Calculator<select id="fCalc"><option value="1">Allowed</option><option value="0" ${S.calcF==='0'?'selected':''}>Not allowed</option></select></label><label class="f">Pass mark<select id="fPass"><option>60</option><option selected>70</option><option>80</option></select></label><button class="pri" id="fGo">Start the mock final</button></div><p class="small muted" style="margin-top:10px">Check your own syllabus for the real pass mark. Most college courses need at least 60% to 70%, and some math courses need more.</p></div><div class="panel"><h3>Your past attempts</h3>${last.length?`<table><thead><tr><th>Date</th><th>Score</th><th>Result</th></tr></thead><tbody>${last.map(f=>`<tr><td>${f.d}</td><td>${f.pct}%</td><td class="${f.pct>=f.pass?'pass':'fail'}">${f.pct>=f.pass?'Pass':'Not yet'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No attempts yet.</p>'}</div></div>`}
+function buildFinal(){
+ const per={law:6,term:4,ap:4,drugs:8,otc:4,disp:6,cmp:3,ins:5,safe:4,comm:3,soft:3};let list=[];
+ Object.entries(per).forEach(([c,n])=>list=list.concat(shuf(QS.filter(q=>q.c===c)).slice(0,n).map(prep)));
+ list=list.concat(Array.from({length:10},mathAsMCQ),Array.from({length:2},genSig));return shuf(list)}
+function startFinal(){F={list:buildFinal(),ans:[],i:0,pass:+$('#fPass').value,t0:Date.now(),end:Date.now()+90*60e3};F.timer=setInterval(()=>{const el=$('#fTime');if(el)el.textContent=clock(F.end-Date.now());if(F.end-Date.now()<=0)submitFinal()},1000);showF()}
+function showF(){const q=F.list[F.i];const n=F.ans.filter(x=>x!=null).length;
+ $('#fArea').innerHTML=`<div class="grid2"><div class="qcard"><div class="row" style="justify-content:space-between"><span class="tag g">${esc(CATS[q.c])}</span><span class="small muted">Question ${F.i+1} of ${F.list.length}</span></div><h3 style="margin-top:12px;font-size:20px">${esc(q.q)}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt${F.ans[F.i]===i?' pick':''}" data-o="${i}"><b>${'ABCD'[i]}.</b> ${esc(o)}</button>`).join('')}</div><div class="row"><button id="fPrev" ${F.i?'':'disabled'}>Back</button><button id="fSay">Listen</button><button class="pri" id="fNext">${F.i<F.list.length-1?'Next':'Review and submit'}</button></div></div>
+ <div class="panel"><div class="timer" id="fTime">${clock(F.end-Date.now())}</div><div class="small muted">time left · ${n} of ${F.list.length} answered</div><div class="qdots">${F.list.map((_,i)=>`<button data-j="${i}" class="${F.ans[i]!=null?'a':''} ${i===F.i?'c':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div><button id="fSubmit" class="pri">Submit exam</button></div></div>`}
+$('#fArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='fGo')return startFinal();
+ if(b.id==='fRetry'){F=null;return finalIdle()}
+ if(!F)return;
+ if(b.dataset.o!=null){F.ans[F.i]=+b.dataset.o;showF()}
+ else if(b.dataset.j!=null){F.i=+b.dataset.j;showF()}
+ else if(b.id==='fPrev'){F.i--;showF()}
+ else if(b.id==='fNext'){if(F.i<F.list.length-1){F.i++;showF()}else confirmF()}
+ else if(b.id==='fSay'){const q=F.list[F.i];speak(q.q+' '+q.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. '))}
+ else if(b.id==='fSubmit')confirmF();
+ else if(b.id==='fYes')submitFinal();
+ else if(b.id==='fNo')showF()});
+function confirmF(){const un=F.list.length-F.ans.filter(x=>x!=null).length;$('#fArea').innerHTML=`<div class="qcard"><h2>Submit your exam?</h2><p>${un?`You have <b>${un} unanswered</b> question${un>1?'s':''}.`:'All questions answered.'} Time left: ${clock(F.end-Date.now())}.</p><div class="row"><button class="pri" id="fYes">Submit</button><button id="fNo">Keep working</button></div></div>`}
+function submitFinal(){if(!F||F.done)return;F.done=1;clearInterval(F.timer);
+ let r=0;const by={};F.list.forEach((q,i)=>{const ok=F.ans[i]===q.a;by[q.c]=by[q.c]||[0,0];by[q.c][1]++;if(ok){r++;by[q.c][0]++}if(!q.gen)S.q[q.id]=ok;else if(q.gen===1){S.math.n++;if(ok)S.math.r++}});
+ const pct=Math.round(r/F.list.length*100);S.finals.push({d:new Date().toLocaleDateString('en-CA'),pct,pass:F.pass});save();renderStats();renderDash();
+ const weak=Object.entries(by).filter(([c,v])=>v[0]/v[1]<.7).map(([c])=>CATS[c]);
+ $('#fArea').innerHTML=`<div class="qcard"><h2 class="${pct>=F.pass?'pass':'fail'}">${pct>=F.pass?'Pass':'Not yet'}: ${pct}% (${r} of ${F.list.length})</h2><p class="muted">Pass mark ${F.pass}%. Time used ${clock(Math.min(Date.now(),F.end)-F.t0)}.</p>
+ <h3>Score by topic</h3><div class="bars">${Object.entries(by).map(([c,v])=>`<div class="bar"><span>${CATS[c]}</span><span class="t"><i style="width:${v[0]/v[1]*100}%"></i></span><span>${v[0]}/${v[1]}</span></div>`).join('')}</div>
+ ${weak.length?`<div class="pinkb" style="margin:16px 0"><b>Study next:</b> ${weak.join(', ')}.</div>`:''}
+ <h3 style="margin-top:16px">Questions you missed</h3>${reviewHTML(F.list,F.ans,true)}<div class="row" style="margin-top:12px"><button class="pri" id="fRetry">Back to exam settings</button></div></div>`;scrollTo(0,0)}
+
+/* ---------- math lab ---------- */
+$('#mType').innerHTML='<option value="all">All types, mixed</option>'+mKeys.map(k=>`<option value="${k}">${MG[k].n}</option>`).join('');
+let M=null;
+function mScore(){$('#mScore').textContent=S.math.n?`All-time math accuracy: ${Math.round(S.math.r/S.math.n*100)}% over ${S.math.n} problems.`:''}
+function startMath(){clearInterval(M&&M.timer);const mode=$('#mMode').value,t=$('#mType').value;
+ M={mode,t,list:mode==='test'?Array.from({length:20},()=>genMath(t)):[genMath(t)],i:0,ans:[],streak:0,t0:Date.now()};
+ if(mode==='test'){M.end=Date.now()+40*60e3;M.timer=setInterval(()=>{const el=$('#mTime');if(el)el.textContent=clock(M.end-Date.now());if(M.end-Date.now()<=0)finishMath()},1000)}
+ showM()}
+function showM(){const p=M.list[M.i];
+ $('#mArea').innerHTML=`<div class="qcard"><div class="row" style="justify-content:space-between"><span class="tag g">${MG[p.k].n}</span>${M.mode==='test'?`<span class="small muted">Question ${M.i+1} of 20</span><span class="timer" id="mTime" style="font-size:22px">${clock(M.end-Date.now())}</span>`:`<span class="small muted">Streak: ${M.streak}</span>`}</div><h3 style="margin-top:12px;font-size:20px">${esc(p.q)}</h3>
+ <div class="row"><input type="text" inputmode="decimal" id="mIn" aria-label="Your answer" placeholder="Answer" style="width:10em" value="${M.ans[M.i]!=null?M.ans[M.i]:''}"><span>${p.u}</span><button class="pri" id="mCheck">${M.mode==='test'?(M.i<19?'Save and next':'Finish test'):'Check'}</button>${M.mode==='test'&&M.i?'<button id="mBack">Back</button>':''}<button id="mSay">Listen</button></div><div id="mFb" style="margin-top:12px"></div></div>`;
+ const inp=$('#mIn');inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')$('#mCheck').click()})}
+$('#mArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!M)return;const p=M.list[M.i];
+ if(b.id==='mSay')return speak(p.q);
+ if(b.id==='mBack'){M.ans[M.i]=$('#mIn').value;M.i--;return showM()}
+ if(b.id==='mNew'){M.list=[genMath(M.t)];M.i=0;return showM()}
+ if(b.id==='mAgain')return startMath();
+ if(b.id==='mCheck'){const raw=$('#mIn').value.replace(/[$,%\s]/g,'');
+  if(M.mode==='test'){M.ans[M.i]=raw;if(M.i<19){M.i++;showM()}else finishMath();return}
+  if(raw===''||isNaN(+raw)){$('#mFb').innerHTML='<p class="fail">Type a number.</p>';return}
+  const ok=okNum(+raw,p.a);S.math.n++;if(ok){S.math.r++;M.streak++}else M.streak=0;save();mScore();renderDash();
+  $('#mFb').innerHTML=`<div class="expl"><b class="${ok?'pass':'fail'}">${ok?'Correct.':'Not quite. Answer: '+(p.u==='$'?'$'+p.a.toFixed(2):fmt(p.a)+' '+p.u)}</b><br>${esc(p.s)}</div><div class="row" style="margin-top:10px"><button class="pri" id="mNew">Next problem</button></div>`;
+  $('#mCheck').disabled=true;$('#mFb').querySelector('#mNew').focus()}});
+function finishMath(){clearInterval(M.timer);let r=0;const rows=M.list.map((p,i)=>{const v=M.ans[i];const ok=v!==''&&v!=null&&!isNaN(+v)&&okNum(+v,p.a);if(ok)r++;return [p,v,ok]});S.math.n+=20;S.math.r+=r;save();mScore();renderDash();renderStats();
+ const pct=r*5;$('#mArea').innerHTML=`<div class="qcard"><h2 class="${pct>=80?'pass':'fail'}">${pct}%: ${r} of 20</h2><p class="muted">Time used ${clock(Math.min(Date.now(),M.end)-M.t0)}.</p>${rows.filter(x=>!x[2]).map(([p,v])=>`<div class="expl" style="margin:10px 0"><b>${esc(p.q)}</b><br><span class="fail">Your answer: ${v===''||v==null?'none':esc(v)}</span> · <span class="pass">Correct: ${p.u==='$'?'$'+p.a.toFixed(2):fmt(p.a)+' '+p.u}</span><br><span class="small">${esc(p.s)}</span></div>`).join('')||'<p>Perfect score.</p>'}<button class="pri" id="mAgain">New math test</button></div>`}
+$('#mStart').onclick=startMath;
+function mathIdle(){$('#mArea').innerHTML=`<div class="qcard"><h3>Pick a problem type and press Start</h3><p class="muted">${mKeys.length} types of calculations, generated fresh every time with step-by-step answers.</p></div>`;mScore()}
+
+/* ---------- drugs ---------- */
+function renderDrugs(){const t=$('#dFind').value.trim().toLowerCase();
+ $('#dRows').innerHTML=DRUGS.filter(d=>!t||d.join(' ').toLowerCase().includes(t)).map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td><td>${esc(d[3])}</td><td><button class="small" data-d="${esc(d[0])}" aria-label="Hear ${esc(d[0])}">🔊</button></td></tr>`).join('')}
+$('#dFind').addEventListener('input',renderDrugs);
+$('#dRows').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)sayDrug(b.dataset.d,true)});
+let DQ=null;
+function drugQ(){const type=$('#dType').value;const pool=type==='gb'||type==='bg'?DRUGS.filter(d=>d[1][0]!=='('):DRUGS;const d=pick(pool);
+ const col={gb:[0,1],bg:[1,0],cl:[0,2],use:[0,3]}[type];const right=d[col[1]];
+ const others=shuf([...new Set(pool.map(x=>x[col[1]]).filter(x=>x!==right))]).slice(0,3);const o=shuf([right,...others]);
+ DQ={d,o,a:o.indexOf(right),col};
+ const lab={gb:'What is the brand name of',bg:'What is the generic name of',cl:'Which class is',use:'What is this drug used for:'}[type];
+ $('#dArea').innerHTML=`<div class="qcard" style="max-width:640px"><h3 style="font-size:22px">${lab} <b>${esc(d[col[0]])}</b>?</h3><div class="opts">${o.map((x,i)=>`<button class="opt" data-o="${i}">${esc(x)}</button>`).join('')}</div><div id="dFb"></div><div class="row"><button data-hear="1">🔊 Hear it</button><button class="pri" id="dNext" disabled>Next</button></div></div>`}
+$('#dStart').onclick=drugQ;
+$('#dArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DQ)return;
+ if(b.dataset.hear)return col0brand()?speak(DQ.d[1]):sayDrug(DQ.d[0],false);
+ if(b.id==='dNext')return drugQ();
+ if(b.dataset.o!=null&&$('#dNext').disabled){const ok=+b.dataset.o===DQ.a;S.drug.n++;if(ok)S.drug.r++;save();
+  $$('#dArea .opt').forEach((x,i)=>{x.disabled=true;if(i===DQ.a)x.classList.add('right');else if(i===+b.dataset.o)x.classList.add('wrong')});
+  $('#dFb').innerHTML=`<div class="expl"><b>${esc(DQ.d[0])}</b> (${esc(DQ.d[1])}): ${esc(DQ.d[2])}, used for ${esc(DQ.d[3].toLowerCase())}.</div>`;$('#dNext').disabled=false;dScore()}});
+const col0brand=()=>DQ&&DQ.col[0]===1;
+const dScore=()=>{$('#dScore').textContent=S.drug.n?`Score: ${S.drug.r} of ${S.drug.n}`:''};
+
+/* ---------- flashcards ---------- */
+const DECKS={
+ abbr:{n:'Rx abbreviations ('+ABBR.length+')',c:ABBR},
+ brand:{n:'Brand and generic names',c:DRUGS.filter(d=>d[1][0]!=='(').map(d=>[d[1],d[0]+': '+d[2]+'. Used for '+d[3].toLowerCase()+'.'])},
+ cls:{n:'Drug name endings',c:[['-olol','Beta blocker (metoprolol)'],['-pril','ACE inhibitor (ramipril)'],['-sartan','ARB (losartan)'],['-statin','Cholesterol (atorvastatin)'],['-prazole','Proton pump inhibitor (pantoprazole)'],['-cillin','Penicillin antibiotic (amoxicillin)'],['-floxacin','Quinolone antibiotic (ciprofloxacin)'],['-gliptin','DPP-4 inhibitor, diabetes (sitagliptin)'],['-gliflozin','SGLT2 inhibitor, diabetes (empagliflozin)'],['-azepam','Benzodiazepine (lorazepam)'],['-dipine','Calcium channel blocker (amlodipine)'],['-tidine','H2 blocker, stomach acid (famotidine)'],['-mycin','Antibiotic (azithromycin)'],['-sone / -olone','Corticosteroid (prednisone)'],['-triptan','Migraine (sumatriptan)'],['-dronate','Bisphosphonate, bones (alendronate)']]},
+ terms:{n:'Key terms from the course',c:MOD.flatMap(m=>m.k)},
+ soft:{n:'Pharmacy software terms',c:MOD.filter(m=>m.cat==='soft').flatMap(m=>m.k)},
+ ap:{n:'Medical word parts',c:[['cardio','Heart'],['hepato / hepatic','Liver'],['nephro / renal','Kidney'],['gastro','Stomach'],['derm','Skin'],['neuro','Nerve'],['pulmo / pneumo','Lungs'],['oste / osteo','Bone'],['arthr','Joint'],['hem / emia','Blood'],['glyc','Sugar'],['hyper-','Above normal'],['hypo-','Below normal'],['tachy-','Fast'],['brady-','Slow'],['-itis','Inflammation'],['-algia','Pain'],['-ectomy','Surgical removal'],['-ology','Study of'],['anti-','Against'],['poly-','Many'],['dys-','Difficult or abnormal']]},
+ nums:{n:'Numbers to remember',c:[['ODB age for seniors','65 and older'],['OHIP+ age','24 and under, without a private plan'],['Fridge temperature','2 to 8 degrees C'],['Report narcotic loss or theft','Within 10 days of discovery (pharmacy to Health Canada)'],['Patient records kept','At least 10 years from last service, or 10 years after age 18, whichever is longer'],['Controlled substance transfer limit','Within 2 years of the date received'],['DIN length','8 digits'],['Ontario HST','13% (prescriptions are tax-free)'],['SDS sections','16'],['Hand rub time','At least 15 seconds'],['BUD, aqueous oral compound','14 days refrigerated'],['BUD, aqueous topical compound','30 days'],['Patient identifiers','At least 2'],['U-100 insulin','100 units per mL; a 3 mL pen = 300 units'],['Drops per mL (typical)','About 20']]}
+};
+$('#fDeck').innerHTML=Object.entries(DECKS).map(([k,d])=>`<option value="${k}">${d.n}</option>`).join('');
+let fCur=-1;
+const boxOf=(dk,i)=>S.box[dk+i]||0;
+function fNext(){const dk=$('#fDeck').value,c=DECKS[dk].c;const w=c.map((_,i)=>[i,Math.pow(3,-boxOf(dk,i))*Math.random()]);w.sort((a,b)=>b[1]-a[1]);fCur=w[0][0];if(c.length>1&&fCur===fNext.last)fCur=w[1][0];fNext.last=fCur;
+ $('#fc').classList.remove('flip');$('#fFront').textContent=c[fCur][0];$('#fBack').textContent=c[fCur][1];
+ const cnt=[0,0,0,0];c.forEach((_,i)=>cnt[Math.min(3,boxOf(dk,i))]++);$('#fBoxes').innerHTML=['New','Learning','Known','Mastered'].map((n,i)=>`<span class="tag ${i>1?'g':''}">${n}: ${cnt[i]}</span>`).join('')}
+const flip=()=>$('#fc').classList.toggle('flip');
+$('#fci').onclick=flip;
+$('#fDeck').onchange=fNext;
+const fMark=up=>{const dk=$('#fDeck').value;S.box[dk+fCur]=up?Math.min(3,boxOf(dk,fCur)+1):0;save();fNext()};
+$('#fGot').onclick=()=>fMark(1);$('#fAgain').onclick=()=>fMark(0);
+$('#fSay').onclick=()=>{const c=DECKS[$('#fDeck').value].c[fCur];speak(c[0]+'. '+c[1])};
+document.addEventListener('keydown',e=>{if(location.hash!=='#cards'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();flip()}else if(e.key==='1')fMark(0);else if(e.key==='2')fMark(1)});
+
+/* ---------- technician ---------- */
+function renderTech(){$('#techList').innerHTML=TECH.map((s,i)=>`<li class="${S.tech[i]?'done':''}"><div><h3>${esc(s.t)}</h3><ul class="k small">${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row">${s.l?`<a href="${s.l[1]}" target="_blank" rel="noopener" class="small">${esc(s.l[0])}</a>`:''}<button class="small" data-t="${i}">${S.tech[i]?'Done ✓ (undo)':'Mark done'}</button><button class="small" data-ts="${i}">Listen</button></div></div></li>`).join('')}
+$('#techList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t!=null){S.tech[b.dataset.t]=!S.tech[b.dataset.t];save();renderTech()}else{const s=TECH[+b.dataset.ts];speak(s.t+'. '+s.b.join(' '))}});
+
+/* ---------- software ---------- */
+function renderSoft(){$('#softCards').innerHTML=MOD.map((m,i)=>[m,i]).filter(([m])=>m.cat==='soft').map(([m,i])=>`<div class="panel"><span class="tag g">Unit ${i+1}${S.mdone[m.id]?' ✓':''}</span><h3 style="margin-top:8px">${esc(m.t.replace(/^Software \d: /,''))}</h3><p class="small muted">${esc(m.i)}</p><div class="row"><button class="pri small" data-sw="${i}">▶ Watch${LES[m.id]?` (${Math.round(LES[m.id].dur/60)} min)`:''}</button><button class="small" data-sr="${i}">Read</button></div></div>`).join('')}
+$('#softCards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sw!=null){openLesson(+b.dataset.sw,true);location.hash='lessons'}else if(b.dataset.sr!=null){S.mod=+b.dataset.sr;save();renderCourse();location.hash='course'}});
+$('#mCalc').value=S.calcM;$('#mCalc').onchange=e=>{S.calcM=e.target.value;save();calcVis()};
+document.addEventListener('change',e=>{if(e.target.id==='fCalc'){S.calcF=e.target.value;save();calcVis()}});
+function calcVis(){const v=location.hash.slice(1);const m=MOD[S.mod];let on=false;
+ if(v==='math')on=S.calcM==='1';
+ else if(v==='final')on=S.calcF==='1';
+ else if(v==='quiz')on=['math','all'].includes($('#qCat').value);
+ else if(v==='course')on=m&&m.cat==='math';
+ else if(v==='software')on=true;
+ CALCUI.show(on)}
+
+/* ---------- routing ---------- */
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'path';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='cards'&&fCur<0)fNext();
+ if(v==='lessons'&&!L.d)openLesson(L.u,false);
+ if(v==='software'&&!SIM.on){SIM.init();SIM.on=1}
+ calcVis();
+}
+window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* disclaimer, offline */
+const disc=$('#disc');
+try{if(!localStorage.getItem('pharmasst-disc-1'))disc.classList.add('on')}catch(e){disc.classList.add('on')}
+$('#discOk').onclick=()=>{disc.classList.remove('on');try{localStorage.setItem('pharmasst-disc-1','1')}catch(e){}};
+$('#aboutBtn').onclick=()=>disc.classList.add('on');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+CALCUI.build();renderPath();renderSoft();renderCourse();renderLab();renderStats();idleQuiz();finalIdle();mathIdle();renderDrugs();dScore();renderTech();route();
+}
+</script>
+</body>
+</html>
