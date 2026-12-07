@@ -375,11 +375,17 @@ if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
 const bar=$('#speak');
 const NTTS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
 function speak(text,onend){if(NTTS){NTTS.stop().catch(()=>{});$('#speakT').textContent='Reading aloud…';bar.classList.add('on');NTTS.speak({text,lang:'en-CA',rate:+vRate.value||1}).then(()=>{bar.classList.remove('on');onend&&onend()}).catch(()=>bar.classList.remove('on'));return true}
- if(!synth){bar.classList.add('on');$('#speakT').textContent='Audio is not supported in this browser.';setTimeout(()=>bar.classList.remove('on'),2500);return false}
- synth.cancel();const u=new SpeechSynthesisUtterance(text);const v=voices[+vSel.value];if(v)u.voice=v;u.rate=+vRate.value||1;
- u.onend=()=>{bar.classList.remove('on');onend&&onend()};u.onerror=()=>bar.classList.remove('on');
- $('#speakT').textContent='Reading aloud…';bar.classList.add('on');synth.speak(u);return true}
-const stopSpeak=()=>{NTTS&&NTTS.stop().catch(()=>{});synth&&synth.cancel();bar.classList.remove('on');wPlaying=false;$('#wPlay').textContent='Play'};
+ if(!synth||!window.SpeechSynthesisUtterance){bar.classList.add('on');$('#speakT').textContent='Audio is not supported in this browser.';setTimeout(()=>bar.classList.remove('on'),2500);return false}
+ /* Chrome stops long utterances after ~15 s and phones load voices late: speak short sentences in a queue, keep the engine awake, and report when no voice exists. */
+ synth.cancel();clearInterval(speak.k);const parts=(String(text).match(/[^.!?;:]+[.!?;:]*/g)||[String(text)]).map(x=>x.trim()).filter(Boolean).flatMap(x=>x.length<200?[x]:x.split(/,\s*/));
+ if(!voices.length)loadVoices();let i=0,started=false;const tok=speak.t=(speak.t||0)+1;
+ const next=()=>{if(tok!==speak.t)return;if(i>=parts.length){bar.classList.remove('on');clearInterval(speak.k);onend&&onend();return}
+  const u=new SpeechSynthesisUtterance(parts[i++]);const v=voices[+vSel.value];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-CA';u.rate=+vRate.value||1;
+  u.onstart=()=>{started=true};u.onend=next;u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;bar.classList.remove('on');clearInterval(speak.k);if(e.error==='not-allowed'){bar.classList.add('on');$('#speakT').textContent='Tap Listen again to allow sound.';setTimeout(()=>bar.classList.remove('on'),3000)}};synth.speak(u)};
+ $('#speakT').textContent='Reading aloud…';bar.classList.add('on');
+ setTimeout(()=>{synth.resume();next();speak.k=setInterval(()=>{if(synth.speaking&&!synth.paused){synth.pause();synth.resume()}},9000);
+  setTimeout(()=>{if(!started&&!synth.speaking&&tok===speak.t){$('#speakT').textContent='No voice found in this browser. Try Chrome or Safari, and check your phone is not on silent.';setTimeout(()=>bar.classList.remove('on'),5000)}},2500)},80);return true}
+const stopSpeak=()=>{speak.t=(speak.t||0)+1;clearInterval(speak.k);NTTS&&NTTS.stop().catch(()=>{});synth&&synth.cancel();bar.classList.remove('on');wPlaying=false;$('#wPlay').textContent='Play'};
 $('#speakStop').onclick=stopSpeak;
 
 /* roadmap */

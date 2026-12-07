@@ -1,5 +1,5 @@
 /* Offline support: precache the app shell and content, runtime-cache Google Fonts. Bump VERSION on every release. */
-const VERSION='opp-v1.0.1';
+const VERSION='opp-v1.0.2';
 const CORE=['./','index.html','privacy.html','manifest.webmanifest','course1.js','course2.js','course3.js','course4.js','q0.js','q1.js','q2.js','osce2.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('opp-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
